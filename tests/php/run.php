@@ -1,0 +1,42 @@
+<?php
+/**
+ * PHP の小さなテストを全部まとめて実行する。
+ * 実行: studio の wp eval-file wp-content/themes/sol-y-luna/tests/php/run.php
+ * 最後に「OK (n tests)」か「FAIL (失敗 m / n tests)」を出す。失敗があれば終了コード 1。
+ */
+
+$GLOBALS['sly_test_count'] = 0;
+$GLOBALS['sly_test_failures'] = array();
+
+/**
+ * 期待した値と実際の値が「型まで同じ」か比べる。
+ */
+function sly_assert_same( $expected, $actual, string $label ): void {
+	$GLOBALS['sly_test_count']++;
+	if ( $expected !== $actual ) {
+		$GLOBALS['sly_test_failures'][] = sprintf(
+			'%s: 期待 %s / 実際 %s',
+			$label,
+			var_export( $expected, true ),
+			var_export( $actual, true )
+		);
+	}
+}
+
+foreach ( glob( __DIR__ . '/test-*.php' ) as $sly_test_file ) {
+	require $sly_test_file;
+}
+
+$sly_total    = $GLOBALS['sly_test_count'];
+$sly_failures = $GLOBALS['sly_test_failures'];
+
+foreach ( $sly_failures as $sly_message ) {
+	echo 'NG  ' . $sly_message . PHP_EOL;
+}
+
+if ( $sly_failures ) {
+	echo sprintf( 'FAIL (失敗 %d / %d tests)', count( $sly_failures ), $sly_total ) . PHP_EOL;
+	exit( 1 );
+}
+
+echo sprintf( 'OK (%d tests)', $sly_total ) . PHP_EOL;

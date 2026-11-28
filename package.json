@@ -1,0 +1,9 @@
+{
+  "name": "sol-y-luna-theme",
+  "private": true,
+  "type": "module",
+  "description": "Sol y Luna テーマの画面テスト用",
+  "devDependencies": {
+    "playwright-core": "1.64.1"
+  }
+}
