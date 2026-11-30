@@ -90,7 +90,7 @@ function sly_reserve_message( string $code ): string {
  */
 function sly_handle_reserve_post(): void {
 	$back = wp_get_referer() ? wp_get_referer() : home_url( '/trial/' );
-	$back = remove_query_arg( array( 'reserve', 'lesson' ), $back );
+	$back = remove_query_arg( array( 'reserve', 'pick' ), $back );
 
 	if ( ! isset( $_POST['_sly_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_sly_nonce'] ) ), 'sly_reserve' ) ) {
 		wp_safe_redirect( add_query_arg( 'reserve', 'invalid_lesson', $back ) . '#reserve' );

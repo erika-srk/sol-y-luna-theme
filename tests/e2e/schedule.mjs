@@ -43,6 +43,18 @@ for (const width of [1440, 1280, 1024, 390]) {
     }).length);
     check(tight === 0, `${where}: 右の余白が 16px 未満のカードが ${tight} 枚`);
 
+    // クラス名がリンクだと見て分かる（下線がある）
+    const plainLinks = await page.locator('.lesson-card__class a').evaluateAll((els) => els.filter((el) => !getComputedStyle(el).textDecorationLine.includes('underline')).length);
+    check(plainLinks === 0, `${where}: 下線のないクラス名のリンクが ${plainLinks} 個`);
+
+    // 時間の行は折り返さない（どのカードも同じ高さ）
+    const timeHeights = await page.locator('.lesson-card__time').evaluateAll((els) => [...new Set(els.map((el) => Math.round(el.getBoundingClientRect().height)))]);
+    check(timeHeights.length === 1, `${where}: 時間の行の高さがそろっていない（${timeHeights.join(', ')}px）`);
+
+    // 「予約」は押せる範囲が十分（高さ 36px 以上）
+    const small = await page.locator('a.reserve-link').evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 36).length);
+    check(small === 0, `${where}: 押せる範囲が 36px 未満の予約リンクが ${small} 個`);
+
     // スマホでも、1枠のカードが画面からはみ出さない
     const overflow = await cards.evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1).length);
     check(overflow === 0, `${where}: 画面からはみ出すカードが ${overflow} 個`);

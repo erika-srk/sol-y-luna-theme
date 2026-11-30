@@ -33,13 +33,18 @@ $week = sly_get_week_schedule();
 			<?php else : ?>
 				<ul class="schedule__list">
 					<?php foreach ( $rows as $row ) : ?>
-						<li class="lesson-card lesson-card--<?php echo esc_attr( $row['availability']['status'] ); ?>" data-slot="<?php echo esc_attr( $row['slot'] ); ?>">
+						<li class="lesson-card lesson-card--<?php echo esc_attr( $row['availability']['status'] ); ?>" data-slot="<?php echo esc_attr( $row['slot'] ); ?>" data-lesson-id="<?php echo esc_attr( (string) $row['id'] ); ?>">
 							<p class="lesson-card__time">
-								<span class="lesson-card__slot"><?php echo 'sol' === $row['slot'] ? 'Sol' : 'Luna'; ?></span>
-								<?php echo esc_html( $row['start'] . ( $row['end'] ? '–' . $row['end'] : '' ) ); ?>
+								<span>
+									<span class="lesson-card__slot"><?php echo 'sol' === $row['slot'] ? 'Sol' : 'Luna'; ?></span>
+									<?php echo esc_html( $row['start'] . ( $row['end'] ? '–' . $row['end'] : '' ) ); ?>
+								</span>
+								<?php // 予約へのリンクは時間の行の右はし（行が増えず、カードの高さがそろう）。満席・休講では出ない ?>
+								<?php get_template_part( 'template-parts/reserve-link', null, array( 'row' => $row ) ); ?>
 							</p>
 							<p class="lesson-card__class">
 								<?php if ( $row['class_id'] ) : ?>
+									<?php // クラス名はクラスのページへ（そのクラスの他の曜日も見られる） ?>
 									<a href="<?php echo esc_url( get_permalink( $row['class_id'] ) ); ?>"><?php echo esc_html( $row['class_name'] ); ?></a>
 								<?php else : ?>
 									<?php echo esc_html( $row['class_name'] ); ?>

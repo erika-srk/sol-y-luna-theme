@@ -297,7 +297,17 @@ p { margin: 0 0 1.2em; }
   gap: 4px;
 }
 .lesson-card p { margin: 0; }
-.lesson-card__time { font-size: 13px; font-variant-numeric: tabular-nums; }
+.lesson-card__time {
+  font-size: 13px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 22px;
+  gap: 6px;
+  white-space: nowrap;
+}
 .lesson-card__slot {
   font-family: var(--sly-font-latin);
   font-size: 13px;
@@ -306,13 +316,35 @@ p { margin: 0 0 1.2em; }
   -webkit-text-stroke: 0.02em currentColor;
 }
 .lesson-card__class { font-size: 15px; font-weight: 500; }
-.lesson-card__class a { text-decoration: none; }
-.lesson-card__class a:hover { text-decoration: underline; }
+/* クラス名はクラスのページへのリンク。点線の下線と「›」で、押せることが分かるようにする
+   （「予約」は実線の下線で区別） */
+.lesson-card__class a {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+.lesson-card__class a::after { content: " ›"; font-weight: 400; opacity: 0.6; }
+.lesson-card__class a:hover { text-decoration-style: solid; }
 .lesson-card__instructor { color: var(--sly-text-muted); }
 .lesson-card--canceled .lesson-card__class { text-decoration: line-through; opacity: 0.75; }
 
 .difficulty { display: inline-flex; gap: 6px; align-items: baseline; }
 .difficulty__dots { letter-spacing: 0.1em; font-size: 11px; }
+
+/* 「予約」：文字は控えめのまま少し大きく太く。押せる範囲は padding で広げ、
+   同じぶんの負の margin で打ち消すので、カードの高さは変わらない */
+.reserve-link {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  padding: 8px 10px;
+  margin: -8px -10px;
+  border-radius: 8px;
+}
+.reserve-link:hover { background: var(--sly-surface); }
 
 /* バッジと「残りN名」は必ず1行。どのカードも同じ高さになる */
 .availability-wrap {
@@ -617,6 +649,47 @@ html[data-time="luna"] .fv__time--sol { display: none; }
 .form-field textarea:focus-visible,
 .form-field select:focus-visible { outline: 2px solid var(--sly-text); outline-offset: 1px; }
 .contact-form__notice { font-size: 14px; min-height: 1.5em; margin: 0; }
+
+/* 選ぶ欄：ブラウザの「⌄」は端に寄りすぎるので、自前の「⌄」を右から 18px の位置に描く */
+.form-field select {
+  appearance: none;
+  padding-right: 44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--sly-text) 50%),
+    linear-gradient(135deg, var(--sly-text) 50%, transparent 50%);
+  background-position: calc(100% - 24px) 50%, calc(100% - 18px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* 体験予約：PC は左にフォーム、右にスケジュール */
+.trial-intro { max-width: var(--sly-max-narrow); margin-bottom: 32px; }
+.trial-layout { display: grid; gap: 48px; }
+.reserve-form,
+.reserve-static {
+  background: var(--sly-card);
+  border-radius: var(--sly-radius);
+  padding: 28px 24px;
+  scroll-margin-top: 24px;
+}
+.reserve-form h2 { font-size: 1.25rem; }
+.reserve-form__demo { font-size: 13px; color: var(--sly-text-muted); }
+.reserve-notice {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.reserve-notice--ok { background: var(--sly-open-bg); color: var(--sly-open-text); }
+.reserve-notice--error { background: var(--sly-few-bg); color: var(--sly-few-text); }
+
+@media (min-width: 1280px) {
+  .trial-layout { grid-template-columns: 340px minmax(0, 1fr); align-items: start; }
+  .trial-layout__form { position: sticky; top: 24px; }
+  .trial-layout .schedule { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trial-layout .schedule__day:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
+  .trial-layout .schedule__day:nth-child(n + 4) { border-top: 1px solid var(--sly-line); }
+}
 
 /* ---------- 7. 記事一覧（index.php） ---------- */
 .entry { padding: 24px 0; border-bottom: 1px solid var(--sly-line); }

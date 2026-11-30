@@ -42,6 +42,7 @@ while ( have_posts() ) :
 								<span class="class-times__who">担当 <?php echo esc_html( $sly_row['instructor_name'] ); ?></span>
 							<?php endif; ?>
 							<?php get_template_part( 'template-parts/availability', null, array( 'availability' => $sly_row['availability'] ) ); ?>
+							<?php get_template_part( 'template-parts/reserve-link', null, array( 'row' => $sly_row ) ); ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>
