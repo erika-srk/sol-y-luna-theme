@@ -1,7 +1,7 @@
 // Task 4：レッスン表のページ。
 import { openPage, hasNoHorizontalScroll, check, BASE_URL } from './lib.mjs';
 
-for (const width of [1440, 390]) {
+for (const width of [1440, 1024, 390]) {
   const where = `/lesson/ @${width}`;
   const { page, errors, status, close } = await openPage('/lesson/', { width });
   try {
@@ -27,6 +27,10 @@ for (const width of [1440, 390]) {
     // 空き状況は色だけでなく文字でも分かる（バッジに文字がある）
     const emptyBadges = await page.locator('.availability').evaluateAll((els) => els.filter((el) => !el.textContent.trim()).length);
     check(emptyBadges === 0, `${where}: 文字のない空き状況バッジがある`);
+
+    // 空き状況の行は、どのカードでも同じ高さ（「残りN名」や休講の枠線で高さが変わらない）
+    const rowHeights = await page.locator('.availability-wrap').evaluateAll((els) => [...new Set(els.map((el) => Math.round(el.getBoundingClientRect().height)))]);
+    check(rowHeights.length === 1, `${where}: 空き状況の行の高さがそろっていない（${rowHeights.join(', ')}px）`);
 
     // スマホでも、1枠のカードが画面からはみ出さない
     const overflow = await cards.evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1).length);
