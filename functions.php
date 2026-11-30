@@ -14,6 +14,7 @@ $sly_includes = array(
 	'post-types',
 	'fields',
 	'schedule',
+	'pages',
 	'reservation',
 );
 

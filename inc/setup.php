@@ -56,6 +56,17 @@ function sly_enqueue_assets(): void {
 		sly_asset_version( '/assets/js/nav.js' ),
 		array( 'strategy' => 'defer' )
 	);
+
+	// お問い合わせのページだけで使う
+	if ( is_page( 'contact' ) ) {
+		wp_enqueue_script(
+			'sly-contact',
+			get_template_directory_uri() . '/assets/js/contact.js',
+			array(),
+			sly_asset_version( '/assets/js/contact.js' ),
+			array( 'strategy' => 'defer' )
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'sly_enqueue_assets' );
 

@@ -449,6 +449,173 @@ p { margin: 0 0 1.2em; }
 .news-item__title { text-decoration: none; }
 .news-item__title:hover { text-decoration: underline; }
 
+/* ---------- 6c. トップページ ---------- */
+.button--ghost {
+  border: 1px solid var(--sly-text);
+  color: var(--sly-text);
+}
+
+/* 時間帯で出し分けるもの（Sol の一言 / Luna の一言） */
+html[data-time="sol"] .fv-copy--luna,
+html[data-time="sol"] .fv__time--luna,
+html[data-time="luna"] .fv-copy--sol,
+html[data-time="luna"] .fv__time--sol { display: none; }
+
+.fv {
+  background: var(--sly-surface);
+  border-bottom: 1px solid var(--sly-line);
+}
+.fv__inner {
+  max-width: var(--sly-max);
+  margin-inline: auto;
+  padding: clamp(64px, 10vw, 120px) var(--sly-gutter) clamp(56px, 8vw, 96px);
+}
+.fv__time {
+  font-family: var(--sly-font-latin);
+  font-size: 16px;
+  letter-spacing: 0.3em;
+  margin: 0 0 20px;
+  -webkit-text-stroke: 0.025em currentColor;
+}
+.fv__copy {
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3rem);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+.fv__lead { color: var(--sly-text-muted); margin-bottom: 32px; }
+.fv__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.features__item,
+.features__link {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sly-text-muted);
+}
+.features__item {
+  background: var(--sly-card);
+  border-radius: var(--sly-radius);
+  padding: 20px;
+}
+.features__link { text-decoration: none; }
+.features__link:hover .features__big { text-decoration: underline; }
+.features__big { font-size: 17px; font-weight: 500; color: var(--sly-text); letter-spacing: 0.08em; }
+
+.front-section {
+  padding-top: 72px;
+  margin-top: 72px;
+  border-top: 1px solid var(--sly-line);
+}
+.front-section:first-of-type { border-top: 0; margin-top: 24px; }
+.front-schedule .schedule { margin-bottom: 8px; }
+
+.class-chips {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.class-chips a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 1px solid var(--sly-line);
+  border-radius: var(--sly-radius-pill);
+  text-decoration: none;
+  font-size: 14px;
+}
+.class-chips a:hover { background: var(--sly-card); }
+.class-chips__name { font-weight: 500; }
+
+.front-instructors {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+}
+.front-instructors li { display: grid; }
+
+.front-cta {
+  margin-top: 96px;
+  padding: 48px 24px;
+  border-radius: var(--sly-radius);
+  background: var(--sly-surface);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .features__item { padding: 16px; }
+  .front-section { padding-top: 48px; margin-top: 48px; }
+}
+
+/* ---------- 6d. 料金・アクセス・フォーム ---------- */
+.price-table { margin: 0 0 24px; border-top: 1px solid var(--sly-line); }
+.price-table__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sly-line);
+}
+.price-table dt { display: grid; }
+.price-table__name { font-weight: 500; }
+.price-table__note { font-size: 13px; color: var(--sly-text-muted); }
+.price-table__price {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price-table__price small { font-size: 13px; font-weight: 400; margin-left: 2px; }
+.price-admission { font-size: 14px; }
+.price-notes { font-size: 14px; color: var(--sly-text-muted); padding-left: 1.2em; margin: 0 0 32px; }
+
+.parking { margin: 0 0 40px; }
+.parking-map { width: 100%; max-width: 560px; height: auto; display: block; }
+.parking-map__studio { fill: var(--sly-surface); }
+.parking-map__door { fill: var(--sly-text); }
+.parking-map__space { fill: none; stroke: var(--sly-text); stroke-width: 1.5; }
+.parking-map__label,
+.parking-map__num,
+.parking-map__note { fill: var(--sly-text); font-family: var(--sly-font-body); font-size: 14px; }
+.parking-map__note { fill: var(--sly-text-muted); font-size: 12px; }
+.parking figcaption { font-size: 14px; color: var(--sly-text-muted); margin-top: 12px; }
+
+.contact-form { margin-top: 32px; display: grid; gap: 4px; }
+.form-field { display: grid; gap: 6px; margin: 0 0 16px; }
+.form-field label { font-size: 14px; font-weight: 500; }
+.form-field input,
+.form-field textarea,
+.form-field select {
+  font: inherit;
+  color: var(--sly-text);
+  background: var(--sly-card);
+  border: 1px solid var(--sly-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 100%;
+}
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.form-field select:focus-visible { outline: 2px solid var(--sly-text); outline-offset: 1px; }
+.contact-form__notice { font-size: 14px; min-height: 1.5em; margin: 0; }
+
 /* ---------- 7. 記事一覧（index.php） ---------- */
 .entry { padding: 24px 0; border-bottom: 1px solid var(--sly-line); }
 .entry__title { font-size: 1.375rem; margin-bottom: 0.4em; }
