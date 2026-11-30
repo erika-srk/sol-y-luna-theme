@@ -23,6 +23,11 @@ function sly_assert_same( $expected, $actual, string $label ): void {
 	}
 }
 
+// どのテストも同じ状態から始められるよう、最初にサンプルの内容を入れ直す
+define( 'SLY_SEED_NO_RUN', true );
+require_once get_template_directory() . '/sample-content/seed.php';
+sly_seed_sample_content();
+
 foreach ( glob( __DIR__ . '/test-*.php' ) as $sly_test_file ) {
 	require $sly_test_file;
 }

@@ -93,12 +93,14 @@ function sly_register_post_types(): void {
 add_action( 'init', 'sly_register_post_types' );
 
 /**
- * レッスン枠は1件ずつのページを持たない。開かれたらレッスン表へ移す。
+ * レッスン枠とインストラクターは1件ずつのページを持たない。開かれたら一覧へ移す。
  */
 function sly_redirect_single_lesson(): void {
-	if ( is_singular( 'lesson' ) ) {
-		wp_safe_redirect( get_post_type_archive_link( 'lesson' ), 301 );
-		exit;
+	foreach ( array( 'lesson', 'instructor' ) as $type ) {
+		if ( is_singular( $type ) ) {
+			wp_safe_redirect( get_post_type_archive_link( $type ), 301 );
+			exit;
+		}
 	}
 }
 add_action( 'template_redirect', 'sly_redirect_single_lesson' );

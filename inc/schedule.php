@@ -131,3 +131,36 @@ function sly_get_week_schedule( ?bool $acf_available = null ): array {
 
 	return $week;
 }
+
+/**
+ * あるクラスが、週のどこで開かれているか（曜日順・時刻順）。
+ *
+ * @return array sly_lesson_row() の配列。クラスがなければ空。
+ */
+function sly_lessons_for_class( int $class_id ): array {
+	if ( ! $class_id ) {
+		return array();
+	}
+	$rows = array();
+	foreach ( sly_get_week_schedule() as $day_rows ) {
+		foreach ( $day_rows as $row ) {
+			if ( $class_id === $row['class_id'] ) {
+				$rows[] = $row;
+			}
+		}
+	}
+	return $rows;
+}
+
+/**
+ * クラスの一覧は、難易度のやさしい順に並べる。
+ */
+function sly_order_class_archive( WP_Query $query ): void {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'yoga_class' ) ) {
+		return;
+	}
+	$query->set( 'meta_key', 'difficulty' );
+	$query->set( 'orderby', array( 'meta_value_num' => 'ASC', 'date' => 'ASC' ) );
+	$query->set( 'posts_per_page', -1 );
+}
+add_action( 'pre_get_posts', 'sly_order_class_archive' );

@@ -1,7 +1,7 @@
 <?php
 /**
  * Task 4：レッスン表のデータと、空き状況・難易度・時間帯の判定。
- * test-seed.php のあとに読まれる（ファイル名の順）ので、サンプルの内容が入った状態で動く。
+ * run.php が最初にサンプルの内容を入れ直すので、その状態で動く。
  */
 
 // --- 時間帯（16:00 より前なら Sol） ---
@@ -76,3 +76,11 @@ foreach ( $sly_week_tmp[2] ?? array() as $sly_r ) {
 sly_assert_same( 'クラス未設定', $sly_row['class_name'] ?? null, 'クラス未設定の枠の表示' );
 sly_assert_same( 0, $sly_warnings, 'クラス未設定の枠で警告が出ない' );
 wp_delete_post( $sly_tmp, true );
+
+// --- Task 5：クラスごとの開講日時 ---
+$sly_advance_id = sly_seed_find( 'yoga_class', 'アドバンス' );
+$sly_adv_rows   = function_exists( 'sly_lessons_for_class' ) ? sly_lessons_for_class( $sly_advance_id ) : array();
+sly_assert_same( 3, count( $sly_adv_rows ), 'アドバンスは週3枠' );
+sly_assert_same( array( 'luna' ), array_values( array_unique( array_column( $sly_adv_rows, 'slot' ) ) ), 'アドバンスは全部 Luna' );
+sly_assert_same( array( 1, 3, 5 ), array_column( $sly_adv_rows, 'weekday' ), 'アドバンスは月・水・金（曜日順）' );
+sly_assert_same( array(), function_exists( 'sly_lessons_for_class' ) ? sly_lessons_for_class( 0 ) : null, '存在しないクラスは空' );

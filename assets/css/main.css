@@ -365,6 +365,90 @@ p { margin: 0 0 1.2em; }
   .schedule__day-name { text-align: left; margin: 0; font-size: 18px; }
 }
 
+/* ---------- 6b. クラス・インストラクター・お知らせ ---------- */
+.breadcrumb { font-size: 13px; margin: 0 0 16px; }
+.breadcrumb a { color: var(--sly-text-muted); }
+.breadcrumb a::before { content: "← "; }
+
+.card-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.card-grid--2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+
+.class-card,
+.instructor-card {
+  background: var(--sly-card);
+  border-radius: var(--sly-radius);
+  padding: 24px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.class-card p,
+.instructor-card p { margin: 0; }
+.class-card__photo img,
+.instructor-card__photo img { border-radius: 8px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.class-card__title,
+.instructor-card__name { font-size: 1.25rem; margin: 0; }
+.class-card__title a { text-decoration: none; }
+.class-card__title a:hover { text-decoration: underline; }
+.class-card__summary { font-size: 14px; line-height: 1.9; }
+.class-card__feeling {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14px;
+}
+.class-card__feeling span {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 1px 10px;
+  border-radius: var(--sly-radius-pill);
+  background: var(--sly-accent);
+  color: var(--sly-sage-ink);
+}
+.instructor-card__name {
+  font-family: var(--sly-font-latin);
+  font-size: 30px;
+  -webkit-text-stroke: 0.025em currentColor;
+}
+.instructor-card__slot { font-size: 13px; color: var(--sly-text-muted); }
+.instructor-card__bio { font-size: 14px; line-height: 1.9; }
+
+.class-detail__photo { margin-bottom: 24px; }
+.class-detail__photo img { border-radius: var(--sly-radius); }
+.class-detail__feeling { margin-bottom: 40px; }
+.class-detail__section { border-top: 1px solid var(--sly-line); padding-top: 32px; }
+.class-times { list-style: none; margin: 0 0 32px; padding: 0; }
+.class-times li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sly-line);
+}
+.class-times__when { font-weight: 500; font-variant-numeric: tabular-nums; }
+.class-times__who { font-size: 13px; color: var(--sly-text-muted); }
+.class-times .availability-wrap { margin: 0 0 0 auto; }
+
+.news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sly-line); }
+.news-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sly-line);
+}
+.news-item__date { font-size: 13px; color: var(--sly-text-muted); font-variant-numeric: tabular-nums; }
+.news-item__title { text-decoration: none; }
+.news-item__title:hover { text-decoration: underline; }
+
 /* ---------- 7. 記事一覧（index.php） ---------- */
 .entry { padding: 24px 0; border-bottom: 1px solid var(--sly-line); }
 .entry__title { font-size: 1.375rem; margin-bottom: 0.4em; }
