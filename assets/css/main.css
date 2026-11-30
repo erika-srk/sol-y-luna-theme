@@ -153,6 +153,8 @@ p { margin: 0 0 1.2em; }
   text-decoration: none;
   margin-right: auto;
   line-height: 1.2;
+  /* Italiana は細い1種類だけなので、同じ色のふちを足して少し太く見せる */
+  -webkit-text-stroke: 0.025em currentColor;
 }
 
 .site-nav__list {
@@ -224,6 +226,7 @@ p { margin: 0 0 1.2em; }
   font-family: var(--sly-font-latin);
   font-size: 24px;
   margin-bottom: 4px;
+  -webkit-text-stroke: 0.025em currentColor;
 }
 .site-footer__note { color: var(--sly-text-muted); }
 .site-footer__credit { color: var(--sly-text-muted); margin: 0; }
