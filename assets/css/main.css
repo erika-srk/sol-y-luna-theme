@@ -195,8 +195,8 @@ p { margin: 0 0 1.2em; }
   cursor: pointer;
 }
 
-/* スマホ：メニューはボタンで開け閉め */
-@media (max-width: 767px) {
+/* 1100px 未満：メニューはボタンで開け閉め（7項目が1行に入らないため） */
+@media (max-width: 1099px) {
   .site-header__inner { gap: 10px; }
   .site-logo { font-size: 24px; }
   .nav-toggle { display: inline-flex; align-items: center; order: 2; }

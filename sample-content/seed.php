@@ -221,6 +221,38 @@ function sly_seed_sample_content(): array {
 		);
 	}
 
+	// 7. ヘッダーのメニュー（「ヘッダー」というメニューを作り直して、ヘッダーの位置に割り当てる）
+	$menu    = wp_get_nav_menu_object( 'ヘッダー' );
+	$menu_id = $menu ? (int) $menu->term_id : (int) wp_create_nav_menu( 'ヘッダー' );
+	foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
+		wp_delete_post( $item->ID, true );
+	}
+	$menu_items = array(
+		array( 'post_type_archive', 'lesson', 0 ),
+		array( 'post_type_archive', 'yoga_class', 0 ),
+		array( 'post_type_archive', 'instructor', 0 ),
+		array( 'post_type', 'page', $page_ids['price'] ),
+		array( 'post_type', 'page', $page_ids['first'] ),
+		array( 'post_type', 'page', $page_ids['access'] ),
+		array( 'post_type', 'page', $page_ids['news'] ),
+	);
+	$titles = array( 'lesson' => 'レッスン表', 'yoga_class' => 'クラス', 'instructor' => 'インストラクター' );
+	foreach ( $menu_items as $i => list( $type, $object, $object_id ) ) {
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-type'      => $type,
+				'menu-item-object'    => $object,
+				'menu-item-object-id' => $object_id,
+				'menu-item-title'     => $titles[ $object ] ?? '',
+				'menu-item-position'  => $i + 1,
+				'menu-item-status'    => 'publish',
+			)
+		);
+	}
+	set_theme_mod( 'nav_menu_locations', array_merge( (array) get_theme_mod( 'nav_menu_locations', array() ), array( 'primary' => $menu_id ) ) );
+
 	flush_rewrite_rules();
 
 	return array(

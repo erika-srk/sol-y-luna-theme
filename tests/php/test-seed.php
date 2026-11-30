@@ -50,3 +50,8 @@ ksort( $sly_statuses );
 sly_assert_same( array( 'canceled', 'few', 'full', 'open' ), array_keys( $sly_statuses ), '空きあり・残りわずか・満席・休講が全部そろう' );
 
 wp_delete_post( $sly_own, true );
+
+// --- ヘッダーのメニュー ---
+$sly_menu_id = (int) ( get_nav_menu_locations()['primary'] ?? 0 );
+$sly_menu_titles = array_map( static fn( $i ) => $i->title, (array) wp_get_nav_menu_items( $sly_menu_id ) );
+sly_assert_same( array( 'レッスン表', 'クラス', 'インストラクター', '料金', 'はじめての方へ', 'アクセス', 'お知らせ' ), $sly_menu_titles, 'ヘッダーのメニューの並び（2回入れても増えない）' );
