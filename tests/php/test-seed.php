@@ -1,0 +1,52 @@
+<?php
+/**
+ * Task 3：サンプルの内容。2回入れても同じ数になり、ユーザーが作った投稿は消さない。
+ * 注意：このテストを実行すると、サンプルの内容は最初の状態に戻る。
+ */
+
+if ( ! defined( 'SLY_SEED_NO_RUN' ) ) {
+	define( 'SLY_SEED_NO_RUN', true );
+}
+require_once get_template_directory() . '/sample-content/seed.php';
+
+// ユーザーが自分で作った投稿（サンプルの印なし）
+$sly_own = wp_insert_post( array( 'post_type' => 'post', 'post_title' => 'テスト用：自分で書いたお知らせ', 'post_status' => 'publish' ) );
+
+sly_seed_sample_content();
+sly_seed_sample_content();
+
+$sly_count = static function ( string $type ): int {
+	return count( get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) );
+};
+
+sly_assert_same( 23, $sly_count( 'lesson' ), 'レッスン枠は23件（2回入れても増えない）' );
+sly_assert_same( 5, $sly_count( 'yoga_class' ), 'クラスは5件（同じ名前のクラスは作り直さず使う）' );
+sly_assert_same( 2, $sly_count( 'instructor' ), 'インストラクターは2名' );
+sly_assert_same( 'publish', get_post_status( $sly_own ), '自分で書いた投稿は消えない' );
+
+// 中身の確認（設計書3章）
+$sly_advance = sly_seed_find( 'yoga_class', 'アドバンス' );
+sly_assert_same( '3', $sly_advance ? (string) get_post_meta( $sly_advance, 'difficulty', true ) : null, 'アドバンスは難易度3' );
+
+$sly_price_page = get_page_by_path( 'price' );
+sly_assert_same( '9900', $sly_price_page ? (string) get_post_meta( $sly_price_page->ID, 'price_4', true ) : null, '月4回は 9,900円' );
+
+$sly_statuses = array();
+foreach ( get_posts( array( 'post_type' => 'lesson', 'numberposts' => -1 ) ) as $sly_l ) {
+	$sly_cap    = (int) get_post_meta( $sly_l->ID, 'capacity', true );
+	$sly_booked = (int) get_post_meta( $sly_l->ID, 'booked', true );
+	$sly_rest   = $sly_cap - $sly_booked;
+	if ( get_post_meta( $sly_l->ID, 'canceled', true ) ) {
+		$sly_statuses['canceled'] = true;
+	} elseif ( $sly_rest <= 0 ) {
+		$sly_statuses['full'] = true;
+	} elseif ( $sly_rest <= 3 ) {
+		$sly_statuses['few'] = true;
+	} else {
+		$sly_statuses['open'] = true;
+	}
+}
+ksort( $sly_statuses );
+sly_assert_same( array( 'canceled', 'few', 'full', 'open' ), array_keys( $sly_statuses ), '空きあり・残りわずか・満席・休講が全部そろう' );
+
+wp_delete_post( $sly_own, true );
