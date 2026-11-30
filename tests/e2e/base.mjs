@@ -3,12 +3,12 @@
 import { openPage, hasNoHorizontalScroll, check } from './lib.mjs';
 
 const paths = ['/', '/sample-page/'];
-const widths = [1440, 390];
+const widths = [1440, 1120, 390];
 
 for (const path of paths) {
   for (const width of widths) {
     const where = `${path} @${width}`;
-    const { page, errors, status, close } = await openPage(path, { width });
+    const { page, errors, status, close } = await openPage(path, { width, timeOfDay: '09:00' }); // 時刻を午前に固定（Sol）
     try {
       check(status === 200, `${where}: ステータスが 200 ではない（${status}）`);
       check(errors.length === 0, `${where}: コンソールエラー ${errors.join(' / ')}`);
@@ -24,8 +24,14 @@ for (const path of paths) {
       const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
       check(bodyFont.includes('Zen Kaku Gothic New'), `${where}: 本文の書体が Zen Kaku Gothic New ではない（${bodyFont}）`);
 
+      // PC：ヘッダーが1行におさまる（体験予約ボタンが2行目に落ちない）
+      if (width >= 1120) {
+        const drop = await page.evaluate(() => document.querySelector('.site-header__cta').getBoundingClientRect().top - document.querySelector('.site-logo').getBoundingClientRect().top);
+        check(Math.abs(drop) < 20, `${where}: 体験予約ボタンが2行目に落ちている（${Math.round(drop)}px）`);
+      }
+
       // PC：メニューの最後の項目と「体験予約」ボタンの間は 40px 以上あける
-      if (width >= 1100) {
+      if (width >= 1120) {
         const gap = await page.evaluate(() => {
           const last = [...document.querySelectorAll('.site-nav__list a')].pop();
           const cta = document.querySelector('.site-header__cta');

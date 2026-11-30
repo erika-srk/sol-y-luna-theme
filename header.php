@@ -35,12 +35,14 @@
 				)
 			);
 			?>
+			<?php // サイトの色を切り替えるスイッチ（見る時間帯で自動で決まるが、もう一方も見られる） ?>
+			<div class="time-switch" role="group" aria-label="サイトの色（時間帯）" hidden>
+				<button type="button" class="time-switch__btn time-switch__btn--sol" data-time="sol" aria-pressed="true">Sol<span class="screen-reader-text">（午前の色）</span></button>
+				<button type="button" class="time-switch__btn time-switch__btn--luna" data-time="luna" aria-pressed="false">Luna<span class="screen-reader-text">（夕方の色）</span></button>
+			</div>
 		</nav>
 
 		<a class="button button--primary site-header__cta" href="<?php echo esc_url( home_url( '/trial/' ) ); ?>">体験予約</a>
-
-		<?php // Task 8 で、ここに Sol / Luna の切り替えスイッチを入れる。 ?>
-		<div class="time-switch" hidden></div>
 	</div>
 </header>
 

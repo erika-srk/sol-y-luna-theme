@@ -57,6 +57,14 @@ function sly_enqueue_assets(): void {
 		array( 'strategy' => 'defer' )
 	);
 
+	wp_enqueue_script(
+		'sly-time-of-day',
+		get_template_directory_uri() . '/assets/js/time-of-day.js',
+		array(),
+		sly_asset_version( '/assets/js/time-of-day.js' ),
+		array( 'strategy' => 'defer' )
+	);
+
 	// お問い合わせのページだけで使う
 	if ( is_page( 'contact' ) ) {
 		wp_enqueue_script(
@@ -84,3 +92,25 @@ function sly_resource_hints( array $urls, string $relation_type ): array {
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 'sly_resource_hints', 10, 2 );
+
+/**
+ * 時間帯（Sol / Luna）を、ページが描かれる前に決める。
+ * CSS や画面が出てから切り替えると一瞬ちらつくので、<head> のいちばん最初に小さく書く。
+ * 決め方：見る人が選んだもの（localStorage）→ なければ端末の時刻（5:00〜15:59 は Sol）。
+ */
+function sly_time_of_day_head_script(): void {
+	?>
+	<script>
+	(function () {
+		var t = null;
+		try { t = localStorage.getItem('sly-time'); } catch (e) {}
+		if (t !== 'sol' && t !== 'luna') {
+			var h = new Date().getHours();
+			t = (h >= 5 && h < 16) ? 'sol' : 'luna';
+		}
+		document.documentElement.setAttribute('data-time', t);
+	})();
+	</script>
+	<?php
+}
+add_action( 'wp_head', 'sly_time_of_day_head_script', 1 );

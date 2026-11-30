@@ -37,6 +37,7 @@ html[data-time="sol"] {
   --sly-few-text: #4A3549;
   --sly-full-bg: #604461;
   --sly-full-text: #F7ECE8;
+  --sly-now: #604461;
 }
 
 /* 夕方（Luna）：深いプラムが7割 */
@@ -56,6 +57,7 @@ html[data-time="luna"] {
   --sly-few-text: #4A3549;
   --sly-full-bg: #2F2230;
   --sly-full-text: #F3E6E2;
+  --sly-now: #B9CDBF;
 }
 
 /* ---------- 2. 基本 ---------- */
@@ -67,6 +69,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  transition: background-color 0.6s ease, color 0.6s ease;
   background: var(--sly-bg);
   color: var(--sly-text);
   font-family: var(--sly-font-body);
@@ -169,12 +172,13 @@ p { margin: 0 0 1.2em; }
   -webkit-text-stroke: 0.025em currentColor;
 }
 
+.site-nav { display: flex; align-items: center; gap: 20px; }
 .site-nav__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 24px;
+  gap: 22px;
 }
 /* メニューと「体験予約」ボタンの間をしっかりあける */
 .site-header__cta { margin-left: 24px; }
@@ -197,8 +201,33 @@ p { margin: 0 0 1.2em; }
   cursor: pointer;
 }
 
-/* 1100px 未満：メニューはボタンで開け閉め（7項目が1行に入らないため） */
-@media (max-width: 1099px) {
+
+/* Sol / Luna の切り替えスイッチ */
+.time-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--sly-line);
+  border-radius: var(--sly-radius-pill);
+}
+.time-switch[hidden] { display: none; }
+.time-switch__btn {
+  font-family: var(--sly-font-latin);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  -webkit-text-stroke: 0.02em currentColor;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--sly-radius-pill);
+  background: transparent;
+  color: var(--sly-text);
+  cursor: pointer;
+}
+.time-switch__btn[aria-pressed="true"] { background: var(--sly-btn-bg); color: var(--sly-btn-text); }
+.time-switch__btn:focus-visible { outline: 2px solid var(--sly-text); outline-offset: 2px; }
+
+/* 1120px 未満：メニューはボタンで開け閉め（7項目＋スイッチ＋体験予約が1行に入らないため） */
+@media (max-width: 1119px) {
   .site-header__inner { gap: 10px; }
   .site-logo { font-size: 24px; }
   .nav-toggle { display: inline-flex; align-items: center; order: 2; }
@@ -209,6 +238,7 @@ p { margin: 0 0 1.2em; }
     display: none;
   }
   .site-nav.is-open { display: block; }
+  .site-nav .time-switch { margin: 8px 0 16px; }
   .site-nav__list {
     flex-direction: column;
     gap: 0;
@@ -297,6 +327,9 @@ p { margin: 0 0 1.2em; }
   gap: 4px;
 }
 .lesson-card p { margin: 0; }
+/* 今の時間帯（Sol なら午前、Luna なら夕方）の枠に、左の線で印をつける */
+html[data-time="sol"] .lesson-card[data-slot="sol"],
+html[data-time="luna"] .lesson-card[data-slot="luna"] { box-shadow: inset 3px 0 0 var(--sly-now); }
 .lesson-card__time {
   font-size: 13px;
   line-height: 22px;
@@ -516,7 +549,8 @@ html[data-time="luna"] .fv__time--sol { display: none; }
   line-height: 1.6;
   margin: 0 0 24px;
 }
-.fv__lead { color: var(--sly-text-muted); margin-bottom: 32px; }
+/* FV の地（面の色）の上では、うすい文字色だとコントラストが足りないので本文と同じ色に */
+.fv__lead { color: var(--sly-text); margin-bottom: 32px; }
 .fv__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 
 .features {
