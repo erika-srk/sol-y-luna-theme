@@ -37,7 +37,7 @@ function sly_asset_version( string $relative_path ): string {
 function sly_enqueue_assets(): void {
 	wp_enqueue_style(
 		'sly-fonts',
-		'https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Zen+Kaku+Gothic+New:wght@400;500&family=Italiana&display=swap',
+		'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Italiana&display=swap',
 		array(),
 		null
 	);

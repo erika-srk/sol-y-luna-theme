@@ -20,7 +20,7 @@
 		"typography": {
 			"customFontSize": false,
 			"fontFamilies": [
-				{ "slug": "heading", "name": "見出し（Hina Mincho）", "fontFamily": "\"Hina Mincho\", \"Noto Serif JP\", serif" },
+				{ "slug": "heading", "name": "見出し（Zen Kaku Gothic New）", "fontFamily": "\"Zen Kaku Gothic New\", \"Noto Sans JP\", sans-serif" },
 				{ "slug": "body", "name": "本文（Zen Kaku Gothic New）", "fontFamily": "\"Zen Kaku Gothic New\", \"Noto Sans JP\", sans-serif" },
 				{ "slug": "latin", "name": "欧文（Italiana）", "fontFamily": "\"Italiana\", serif" }
 			]

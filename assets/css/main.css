@@ -5,9 +5,9 @@
 
 /* ---------- 1. デザインの変数（トークン） ---------- */
 :root {
-  --sly-font-heading: "Hina Mincho", "Noto Serif JP", serif;
+  --sly-font-heading: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
   --sly-font-body: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
-  --sly-font-latin: "Italiana", "Hina Mincho", serif;
+  --sly-font-latin: "Italiana", "Zen Kaku Gothic New", serif;
 
   --sly-sage: #B9CDBF;
   --sly-sage-ink: #2F4236;
@@ -70,21 +70,17 @@ a { color: inherit; text-underline-offset: 0.2em; }
   outline-offset: 3px;
 }
 
-/* 見出しは Hina Mincho。線が細いので 20px 以上でだけ使う */
+/* 見出しも本文と同じ Zen Kaku Gothic New。太さ 500 と広めの字間で、上品さを出す */
 h1, h2, h3 {
   font-family: var(--sly-font-heading);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.6;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   margin: 0 0 0.8em;
 }
-h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); }
-h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); }
-h3 { font-size: 1.25rem; }
-
-/* 夕方の暗い背景では細い線がつぶれやすいので、見出しを少しだけ大きく */
-html[data-time="luna"] h1 { font-size: clamp(1.85rem, 1.5rem + 1.7vw, 2.65rem); }
-html[data-time="luna"] h2 { font-size: clamp(1.6rem, 1.4rem + 1.05vw, 2.1rem); }
+h1 { font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem); }
+h2 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); }
+h3 { font-size: 1.125rem; }
 
 p { margin: 0 0 1.2em; }
 
