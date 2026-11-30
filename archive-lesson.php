@@ -6,7 +6,7 @@
 get_header();
 ?>
 
-<div class="container">
+<div class="container container--wide">
 	<header class="page-header">
 		<p class="page-header__en">Schedule</p>
 		<h1 class="page-title">レッスン表</h1>

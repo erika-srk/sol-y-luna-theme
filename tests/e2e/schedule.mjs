@@ -1,7 +1,7 @@
 // Task 4：レッスン表のページ。
 import { openPage, hasNoHorizontalScroll, check, BASE_URL } from './lib.mjs';
 
-for (const width of [1440, 1024, 390]) {
+for (const width of [1440, 1280, 1024, 390]) {
   const where = `/lesson/ @${width}`;
   const { page, errors, status, close } = await openPage('/lesson/', { width });
   try {
@@ -31,6 +31,14 @@ for (const width of [1440, 1024, 390]) {
     // 空き状況の行は、どのカードでも同じ高さ（「残りN名」や休講の枠線で高さが変わらない）
     const rowHeights = await page.locator('.availability-wrap').evaluateAll((els) => [...new Set(els.map((el) => Math.round(el.getBoundingClientRect().height)))]);
     check(rowHeights.length === 1, `${where}: 空き状況の行の高さがそろっていない（${rowHeights.join(', ')}px）`);
+
+    // 空き状況の行の右はしと、カードの右はしの間に、16px 以上の余白がある
+    const tight = await page.locator('.lesson-card').evaluateAll((cards) => cards.filter((card) => {
+      const row = card.querySelector('.availability-wrap');
+      const last = row.lastElementChild;
+      return card.getBoundingClientRect().right - last.getBoundingClientRect().right < 16;
+    }).length);
+    check(tight === 0, `${where}: 右の余白が 16px 未満のカードが ${tight} 枚`);
 
     // スマホでも、1枠のカードが画面からはみ出さない
     const overflow = await cards.evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1).length);
