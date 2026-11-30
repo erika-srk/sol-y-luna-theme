@@ -181,6 +181,10 @@ function sly_seed_sample_content(): array {
 		}
 	}
 
+	// サイト名
+	update_option( 'blogname', 'Sol y Luna' );
+	update_option( 'blogdescription', '女性専用・定員8名の小さなヨガスタジオ（Concept Work）' );
+
 	// トップと、お知らせの一覧を表示設定に割り当てる
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $page_ids['home'] );

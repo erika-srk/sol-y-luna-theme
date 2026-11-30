@@ -29,6 +29,14 @@ html[data-time="sol"] {
   --sly-btn-bg: #604461;
   --sly-btn-text: #F7ECE8;
   --sly-accent: var(--sly-sage);
+  --sly-card: #FBF5F2;
+  /* 空き状況のバッジ（地の色 / 文字の色） */
+  --sly-open-bg: var(--sly-sage);
+  --sly-open-text: var(--sly-sage-ink);
+  --sly-few-bg: #EFD4CD;
+  --sly-few-text: #4A3549;
+  --sly-full-bg: #604461;
+  --sly-full-text: #F7ECE8;
 }
 
 /* 夕方（Luna）：深いプラムが7割 */
@@ -41,6 +49,13 @@ html[data-time="luna"] {
   --sly-btn-bg: var(--sly-sage);
   --sly-btn-text: var(--sly-sage-ink);
   --sly-accent: var(--sly-sage);
+  --sly-card: #563F55;
+  --sly-open-bg: var(--sly-sage);
+  --sly-open-text: var(--sly-sage-ink);
+  --sly-few-bg: #EFD4CD;
+  --sly-few-text: #4A3549;
+  --sly-full-bg: #2F2230;
+  --sly-full-text: #F3E6E2;
 }
 
 /* ---------- 2. 基本 ---------- */
@@ -203,12 +218,148 @@ p { margin: 0 0 1.2em; }
   }
 }
 
-/* ---------- 6. 記事一覧（index.php） ---------- */
+/* ---------- 6. ページの頭・レッスン表 ---------- */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page-header { margin-bottom: 32px; }
+.page-header__en {
+  font-family: var(--sly-font-latin);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  margin: 0 0 4px;
+  -webkit-text-stroke: 0.025em currentColor;
+}
+.page-header__lead { color: var(--sly-text-muted); margin: 0; }
+
+.schedule-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0 0 24px;
+  font-size: 13px;
+}
+.schedule-legend div { display: flex; gap: 8px; }
+.schedule-legend dt { font-weight: 500; white-space: nowrap; }
+.schedule-legend dd { margin: 0; color: var(--sly-text-muted); }
+
+.schedule-notice {
+  padding: 16px;
+  border: 1px solid var(--sly-line);
+  border-radius: var(--sly-radius);
+}
+
+/* PC は曜日を横に6列。間は細い線 */
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--sly-line);
+}
+.schedule__day {
+  padding: 16px 10px 24px;
+  border-left: 1px solid var(--sly-line);
+}
+.schedule__day:first-child { border-left: 0; padding-left: 0; }
+.schedule__day-name {
+  font-family: var(--sly-font-body);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin: 0 0 12px;
+}
+.schedule__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.schedule__empty { font-size: 13px; color: var(--sly-text-muted); text-align: center; }
+
+.lesson-card {
+  background: var(--sly-card);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: grid;
+  gap: 4px;
+}
+.lesson-card p { margin: 0; }
+.lesson-card__time { font-size: 13px; font-variant-numeric: tabular-nums; }
+.lesson-card__slot {
+  font-family: var(--sly-font-latin);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin-right: 4px;
+  -webkit-text-stroke: 0.02em currentColor;
+}
+.lesson-card__class { font-size: 15px; font-weight: 500; }
+.lesson-card__class a { text-decoration: none; }
+.lesson-card__class a:hover { text-decoration: underline; }
+.lesson-card__instructor { color: var(--sly-text-muted); }
+.lesson-card--canceled .lesson-card__class { text-decoration: line-through; opacity: 0.75; }
+
+.difficulty { display: inline-flex; gap: 6px; align-items: baseline; }
+.difficulty__dots { letter-spacing: 0.1em; font-size: 11px; }
+
+.availability-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+.availability {
+  padding: 2px 10px;
+  border-radius: var(--sly-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.availability__mark { margin-right: 2px; }
+.availability__rest { font-size: 12px; color: var(--sly-text-muted); white-space: nowrap; }
+.availability--open { background: var(--sly-open-bg); color: var(--sly-open-text); }
+.availability--few { background: var(--sly-few-bg); color: var(--sly-few-text); }
+.availability--full { background: var(--sly-full-bg); color: var(--sly-full-text); }
+.availability--canceled { border: 1px solid var(--sly-line); }
+
+/* タブレット：3列 */
+@media (max-width: 1023px) {
+  .schedule { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .schedule__day:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
+  .schedule__day:nth-child(n + 4) { border-top: 1px solid var(--sly-line); }
+}
+
+/* スマホ：曜日ごとに縦に並べ、曜日名は左に */
+@media (max-width: 767px) {
+  .schedule { grid-template-columns: 1fr; }
+  .schedule__day {
+    display: grid;
+    grid-template-columns: 2.5em minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-left: 0;
+    border-top: 1px solid var(--sly-line);
+  }
+  .schedule__day:first-child { border-top: 0; }
+  .schedule__day-name { text-align: left; margin: 0; font-size: 18px; }
+}
+
+/* ---------- 7. 記事一覧（index.php） ---------- */
 .entry { padding: 24px 0; border-bottom: 1px solid var(--sly-line); }
 .entry__title { font-size: 1.375rem; margin-bottom: 0.4em; }
 .entry__title a { text-decoration: none; }
 
-/* ---------- 7. フッター ---------- */
+/* ---------- 8. フッター ---------- */
 .site-footer {
   border-top: 1px solid var(--sly-line);
   font-size: 13px;
@@ -236,7 +387,7 @@ p { margin: 0 0 1.2em; }
   font-size: 12px;
 }
 
-/* ---------- 8. 動きを減らしたい人の設定 ---------- */
+/* ---------- 9. 動きを減らしたい人の設定 ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

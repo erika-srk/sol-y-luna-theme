@@ -104,6 +104,14 @@ function sly_redirect_single_lesson(): void {
 add_action( 'template_redirect', 'sly_redirect_single_lesson' );
 
 /**
+ * レッスン枠の一覧ページの名前は「レッスン表」にする（ブラウザのタブなどに出る）。
+ */
+function sly_lesson_archive_title( string $title, string $post_type ): string {
+	return 'lesson' === $post_type ? 'レッスン表' : $title;
+}
+add_filter( 'post_type_archive_title', 'sly_lesson_archive_title', 10, 2 );
+
+/**
  * テーマを有効にしたとき、新しい URL（/class/ など）を WordPress に覚えさせる。
  */
 function sly_flush_rewrite_on_activate(): void {
