@@ -23,6 +23,12 @@ function sly_assert_same( $expected, $actual, string $label ): void {
 	}
 }
 
+// 前のテストが途中で止まって残った「テスト用」の投稿を消す（テストが作る投稿は全部この名前で始まる）
+global $wpdb;
+foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_title LIKE %s", $wpdb->esc_like( 'テスト用' ) . '%' ) ) as $sly_leftover ) {
+	wp_delete_post( (int) $sly_leftover, true );
+}
+
 // どのテストも同じ状態から始められるよう、最初にサンプルの内容を入れ直す
 define( 'SLY_SEED_NO_RUN', true );
 require_once get_template_directory() . '/sample-content/seed.php';
