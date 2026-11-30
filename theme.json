@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"custom": false,
+			"customGradient": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "sol-bg", "name": "Sol ベース", "color": "#F7ECE8" },
+				{ "slug": "sol-surface", "name": "Sol 面", "color": "#EFD4CD" },
+				{ "slug": "plum", "name": "プラム", "color": "#604461" },
+				{ "slug": "luna-bg", "name": "Luna ベース", "color": "#4A3549" },
+				{ "slug": "luna-text", "name": "Luna 文字", "color": "#F3E6E2" },
+				{ "slug": "sage", "name": "セージ", "color": "#B9CDBF" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"fontFamilies": [
+				{ "slug": "heading", "name": "見出し（Hina Mincho）", "fontFamily": "\"Hina Mincho\", \"Noto Serif JP\", serif" },
+				{ "slug": "body", "name": "本文（Zen Kaku Gothic New）", "fontFamily": "\"Zen Kaku Gothic New\", \"Noto Sans JP\", sans-serif" },
+				{ "slug": "latin", "name": "欧文（Italiana）", "fontFamily": "\"Italiana\", serif" }
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1120px"
+		}
+	}
+}

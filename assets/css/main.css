@@ -1,0 +1,246 @@
+/* =========================================================
+   Sol y Luna — 見た目のすべて
+   配色は html[data-time] で切り替える（sol＝午前 / luna＝夕方）
+   ========================================================= */
+
+/* ---------- 1. デザインの変数（トークン） ---------- */
+:root {
+  --sly-font-heading: "Hina Mincho", "Noto Serif JP", serif;
+  --sly-font-body: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --sly-font-latin: "Italiana", "Hina Mincho", serif;
+
+  --sly-sage: #B9CDBF;
+  --sly-sage-ink: #2F4236;
+
+  --sly-radius: 12px;
+  --sly-radius-pill: 999px;
+  --sly-gutter: 16px;
+  --sly-max: 1120px;
+  --sly-max-narrow: 760px;
+}
+
+/* 午前（Sol）：明るいピンクベージュが7割 */
+html[data-time="sol"] {
+  --sly-bg: #F7ECE8;
+  --sly-surface: #EFD4CD;
+  --sly-text: #604461;
+  --sly-text-muted: #7A5E7B;
+  --sly-line: rgba(96, 68, 97, 0.18);
+  --sly-btn-bg: #604461;
+  --sly-btn-text: #F7ECE8;
+  --sly-accent: var(--sly-sage);
+}
+
+/* 夕方（Luna）：深いプラムが7割 */
+html[data-time="luna"] {
+  --sly-bg: #4A3549;
+  --sly-surface: #604461;
+  --sly-text: #F3E6E2;
+  --sly-text-muted: #DCC8CF;
+  --sly-line: rgba(243, 230, 226, 0.2);
+  --sly-btn-bg: var(--sly-sage);
+  --sly-btn-text: var(--sly-sage-ink);
+  --sly-accent: var(--sly-sage);
+}
+
+/* ---------- 2. 基本 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--sly-bg);
+  color: var(--sly-text);
+  font-family: var(--sly-font-body);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* 見出しは Hina Mincho。線が細いので 20px 以上でだけ使う */
+h1, h2, h3 {
+  font-family: var(--sly-font-heading);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.8em;
+}
+h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); }
+h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); }
+h3 { font-size: 1.25rem; }
+
+/* 夕方の暗い背景では細い線がつぶれやすいので、見出しを少しだけ大きく */
+html[data-time="luna"] h1 { font-size: clamp(1.85rem, 1.5rem + 1.7vw, 2.65rem); }
+html[data-time="luna"] h2 { font-size: clamp(1.6rem, 1.4rem + 1.05vw, 2.1rem); }
+
+p { margin: 0 0 1.2em; }
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  padding: 8px 16px;
+  background: var(--sly-btn-bg);
+  color: var(--sly-btn-text);
+  border-radius: var(--sly-radius);
+  z-index: 100;
+}
+.skip-link:focus { top: 8px; }
+
+/* ---------- 3. 枠 ---------- */
+.container {
+  width: 100%;
+  max-width: var(--sly-max);
+  margin-inline: auto;
+  padding: 48px var(--sly-gutter) 80px;
+}
+.container--narrow { max-width: var(--sly-max-narrow); }
+
+.page-title { margin-bottom: 1.2em; }
+
+.prose > * + * { margin-top: 1em; }
+
+/* ---------- 4. ボタン ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--sly-radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.button--primary {
+  background: var(--sly-btn-bg);
+  color: var(--sly-btn-text);
+}
+
+/* ---------- 5. ヘッダー ---------- */
+.site-header {
+  border-bottom: 1px solid var(--sly-line);
+}
+.site-header__inner {
+  max-width: var(--sly-max);
+  margin-inline: auto;
+  padding: 14px var(--sly-gutter);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--sly-font-latin);
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  margin-right: auto;
+  line-height: 1.2;
+}
+
+.site-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+}
+.site-nav__list a {
+  font-size: 14px;
+  text-decoration: none;
+}
+.site-nav__list a:hover { text-decoration: underline; }
+
+.nav-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--sly-line);
+  border-radius: var(--sly-radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* スマホ：メニューはボタンで開け閉め */
+@media (max-width: 767px) {
+  .site-header__inner { gap: 10px; }
+  .site-logo { font-size: 24px; }
+  .nav-toggle { display: inline-flex; align-items: center; order: 2; }
+  .site-header__cta { order: 1; padding: 0 16px; }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    display: none;
+  }
+  .site-nav.is-open { display: block; }
+  .site-nav__list {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 0;
+  }
+  .site-nav__list a {
+    display: block;
+    padding: 12px 4px;
+    border-top: 1px solid var(--sly-line);
+  }
+}
+
+/* ---------- 6. 記事一覧（index.php） ---------- */
+.entry { padding: 24px 0; border-bottom: 1px solid var(--sly-line); }
+.entry__title { font-size: 1.375rem; margin-bottom: 0.4em; }
+.entry__title a { text-decoration: none; }
+
+/* ---------- 7. フッター ---------- */
+.site-footer {
+  border-top: 1px solid var(--sly-line);
+  font-size: 13px;
+}
+.site-footer__inner {
+  max-width: var(--sly-max);
+  margin-inline: auto;
+  padding: 40px var(--sly-gutter) 48px;
+}
+.site-footer__logo {
+  font-family: var(--sly-font-latin);
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.site-footer__note { color: var(--sly-text-muted); }
+.site-footer__credit { color: var(--sly-text-muted); margin: 0; }
+.concept-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 10px;
+  border-radius: var(--sly-radius-pill);
+  background: var(--sly-accent);
+  color: var(--sly-sage-ink);
+  font-size: 12px;
+}
+
+/* ---------- 8. 動きを減らしたい人の設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
