@@ -22,7 +22,7 @@ $sly_first    = home_url( '/first/' );
 		<p class="fv__lead">女性専用・定員8名の小さなヨガスタジオ。<br>午前の Sol と、夕方の Luna。</p>
 		<p class="fv__actions">
 			<a class="button button--primary" href="<?php echo esc_url( $sly_trial ); ?>">体験レッスンを予約する</a>
-			<a class="button button--ghost" href="<?php echo esc_url( get_post_type_archive_link( 'lesson' ) ); ?>">レッスン表を見る</a>
+			<a class="button button--ghost" href="<?php echo esc_url( get_post_type_archive_link( 'lesson' ) ); ?>">スケジュールを見る</a>
 		</p>
 	</div>
 </section>

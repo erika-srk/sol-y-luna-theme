@@ -24,6 +24,16 @@ for (const path of paths) {
       const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
       check(bodyFont.includes('Zen Kaku Gothic New'), `${where}: 本文の書体が Zen Kaku Gothic New ではない（${bodyFont}）`);
 
+      // PC：メニューの最後の項目と「体験予約」ボタンの間は 40px 以上あける
+      if (width >= 1100) {
+        const gap = await page.evaluate(() => {
+          const last = [...document.querySelectorAll('.site-nav__list a')].pop();
+          const cta = document.querySelector('.site-header__cta');
+          return cta.getBoundingClientRect().left - last.getBoundingClientRect().right;
+        });
+        check(gap >= 40, `${where}: メニューと体験予約ボタンの間が狭い（${Math.round(gap)}px）`);
+      }
+
       const logo = page.locator('.site-logo');
       check(await logo.count() === 1, `${where}: ロゴ（.site-logo）がない`);
       const logoFont = await logo.evaluate((el) => getComputedStyle(el).fontFamily);

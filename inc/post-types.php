@@ -106,10 +106,10 @@ function sly_redirect_single_lesson(): void {
 add_action( 'template_redirect', 'sly_redirect_single_lesson' );
 
 /**
- * レッスン枠の一覧ページの名前は「レッスン表」にする（ブラウザのタブなどに出る）。
+ * レッスン枠の一覧ページの名前は「スケジュール」にする（ブラウザのタブなどに出る）。
  */
 function sly_lesson_archive_title( string $title, string $post_type ): string {
-	return 'lesson' === $post_type ? 'レッスン表' : $title;
+	return 'lesson' === $post_type ? 'スケジュール' : $title;
 }
 add_filter( 'post_type_archive_title', 'sly_lesson_archive_title', 10, 2 );
 

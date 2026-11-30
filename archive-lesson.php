@@ -9,7 +9,7 @@ get_header();
 <div class="container container--wide">
 	<header class="page-header">
 		<p class="page-header__en">Schedule</p>
-		<h1 class="page-title">レッスン表</h1>
+		<h1 class="page-title">スケジュール</h1>
 		<p class="page-header__lead">午前の Sol と、夕方の Luna。定員8名なので、空き状況を見てご予約ください。</p>
 	</header>
 

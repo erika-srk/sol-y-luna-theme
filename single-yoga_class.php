@@ -48,7 +48,7 @@ while ( have_posts() ) :
 			<?php else : ?>
 				<p>今は開講していません。</p>
 			<?php endif; ?>
-			<p><a class="button button--primary" href="<?php echo esc_url( get_post_type_archive_link( 'lesson' ) ); ?>">レッスン表を見る</a></p>
+			<p><a class="button button--primary" href="<?php echo esc_url( get_post_type_archive_link( 'lesson' ) ); ?>">スケジュールを見る</a></p>
 		</section>
 	</div>
 	<?php

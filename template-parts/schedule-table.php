@@ -13,8 +13,8 @@ if ( ! in_array( $heading, array( 'h2', 'h3' ), true ) ) {
 if ( ! function_exists( 'get_field' ) ) {
 	echo '<p class="schedule-notice">';
 	echo current_user_can( 'activate_plugins' )
-		? 'レッスン表を表示するには、プラグイン「Advanced Custom Fields」を有効にしてください。'
-		: 'レッスン表は準備中です。';
+		? 'スケジュールを表示するには、プラグイン「Advanced Custom Fields」を有効にしてください。'
+		: 'スケジュールは準備中です。';
 	echo '</p>';
 	return;
 }

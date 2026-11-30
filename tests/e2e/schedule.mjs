@@ -9,6 +9,9 @@ for (const width of [1440, 1280, 1024, 390]) {
     check(errors.length === 0, `${where}: コンソールエラー ${errors.join(' / ')}`);
     check(await hasNoHorizontalScroll(page), `${where}: 横スクロールが出ている`);
 
+    check((await page.locator('h1').innerText()).trim() === 'スケジュール', `${where}: 見出しが「スケジュール」ではない`);
+    check((await page.title()).startsWith('スケジュール'), `${where}: タブの名前が「スケジュール」で始まらない`);
+
     const cards = page.locator('.lesson-card');
     check(await cards.count() === 23, `${where}: 枠が23個ではない（${await cards.count()}）`);
 

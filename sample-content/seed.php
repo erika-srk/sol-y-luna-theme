@@ -162,7 +162,7 @@ function sly_seed_sample_content(): array {
 		'first'   => array( 'はじめての方へ', sly_seed_text_first(), '' ),
 		'access'  => array( 'アクセス', sly_seed_text_access(), '' ),
 		'faq'     => array( 'よくある質問', sly_seed_text_faq(), '' ),
-		'trial'   => array( '体験予約', '<p>はじめての方は、体験レッスン（2,000円）からどうぞ。レッスン表から、ご都合のよい枠を選んでください。</p>', '' ),
+		'trial'   => array( '体験予約', '<p>はじめての方は、体験レッスン（2,000円）からどうぞ。スケジュールから、ご都合のよい枠を選んでください。</p>', '' ),
 		'contact' => array( 'お問い合わせ', '<p>ご質問は、こちらのフォームからお送りください。2日以内にお返事します。</p>', '' ),
 	);
 	$page_ids = array();
@@ -236,7 +236,7 @@ function sly_seed_sample_content(): array {
 		array( 'post_type', 'page', $page_ids['access'] ),
 		array( 'post_type', 'page', $page_ids['news'] ),
 	);
-	$titles = array( 'lesson' => 'レッスン表', 'yoga_class' => 'クラス', 'instructor' => 'インストラクター' );
+	$titles = array( 'lesson' => 'スケジュール', 'yoga_class' => 'クラス', 'instructor' => 'インストラクター' );
 	foreach ( $menu_items as $i => list( $type, $object, $object_id ) ) {
 		wp_update_nav_menu_item(
 			$menu_id,
