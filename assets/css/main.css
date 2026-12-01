@@ -730,8 +730,9 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
+  gap: 16px 48px;
+  width: fit-content; /* 横いっぱいに伸ばさず、中身の幅に。ボタンが文のすぐ横に来る */
+  max-width: 100%;
   padding: 28px 32px;
   margin-bottom: 16px;
   border-radius: var(--sly-radius);
@@ -765,8 +766,8 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 }
 .price-plan {
   position: relative;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 2px;
   padding: 24px 20px 20px;
   border-radius: var(--sly-radius);
@@ -791,10 +792,11 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 .price-plan__name { font-size: 18px; font-weight: 500; }
 .price-plan__note { font-size: 13px; color: var(--sly-text-muted); margin-bottom: 8px !important; }
 .price-plan__unit { font-size: 14px; font-variant-numeric: tabular-nums; }
+.price-plan__unit { margin-bottom: 10px !important; }
 .price-plan__for {
   font-size: 13px;
   color: var(--sly-text-muted);
-  margin-top: 10px !important;
+  margin-top: auto !important; /* 下に寄せて、どのカードも線の高さをそろえる */
   padding-top: 10px;
   border-top: 1px solid var(--sly-line);
 }
@@ -806,7 +808,7 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   .price-plans { gap: 20px 10px; }
   .price-plan { padding: 22px 14px 16px; }
   .price-plan__price { font-size: 24px; }
-  .price-trial { padding: 24px 20px; }
+  .price-trial { padding: 24px 20px; width: auto; }
   .price-trial .button { width: 100%; justify-content: center; }
 }
 .price-notes { font-size: 14px; color: var(--sly-text-muted); padding-left: 1.2em; margin: 0 0 32px; }
