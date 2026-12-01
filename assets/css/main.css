@@ -678,6 +678,58 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
     radial-gradient(55% 22% at 88% 72%, var(--sly-glow-b), transparent 70%) 0 0 / 100% 1400px repeat-y,
     var(--sly-bg);
 }
+/* Luna のトップの背景：星のつぶ（700px ごとにくり返す）と、ほのかな紫の光 */
+html[data-time="luna"] .home {
+  background:
+    radial-gradient(1.5px 1.5px at 43% 21%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 8% 11%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 48% 76%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 29% 6%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 55% 10%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 72% 56%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 17% 30%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 76% 9%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 52% 8%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 73% 19%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 20% 71%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 41% 73%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 15% 76%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 26% 49%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 93% 10%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 81% 28%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 70% 56%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 76% 60%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 33% 25%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 12% 75%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 65% 45%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 38% 79%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 67% 55%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 21% 64%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 87% 11%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 42% 45%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 78% 65%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 10% 13%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 91% 87%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 95% 91%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 75% 89%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 93% 51%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 4% 61%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 80% 16%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 29% 38%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 33% 52%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 12% 23%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 72% 37%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 72% 37%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 47% 89%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 21% 12%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 31% 86%, rgba(255, 255, 255, 0.5), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 64% 77%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1px 1px at 38% 2%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(1.5px 1.5px at 70% 49%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(2px 2px at 42% 18%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
+    radial-gradient(60% 24% at 80% 20%, rgba(96, 68, 97, 0.8), transparent 70%) 0 0 / 100% 700px repeat-y,
+    #43304a;
+}
 .front-classes__item { display: flex; }
 .front-classes__card {
   display: flex;
@@ -740,7 +792,7 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 }
 /* 写真の上に、Sol は白、Luna は深い紫のスクリーンをかけて文字を読みやすくする */
 html[data-time="sol"] .front-cta {
-  background: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url("../img/cta-sol.jpg") center / cover;
+  background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), url("../img/cta-sol.jpg") center / cover;
 }
 html[data-time="luna"] .front-cta {
   background: linear-gradient(rgba(74, 53, 73, 0.6), rgba(74, 53, 73, 0.7)), url("../img/cta-luna.jpg") 50% 0 / cover;
