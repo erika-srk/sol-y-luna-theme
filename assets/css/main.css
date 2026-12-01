@@ -702,6 +702,11 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   object-position: 50% 15%; /* 顔が入るように上寄せ */
 }
 
+/* クラスの下の、講師の列と2つのリンク */
+.front-instructors { margin-top: 40px; padding-top: 32px; border-top: 1px dashed var(--sly-line); }
+.front-links { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.site-footer__links { display: flex; gap: 24px; margin: 12px 0; }
+
 .front-cta {
   margin-top: 96px;
   padding: 48px 24px;

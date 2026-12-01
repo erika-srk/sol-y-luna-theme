@@ -1,7 +1,7 @@
 <?php
 /**
  * トップページ（表示設定で「ホームページ」にした固定ページ）。
- * 並び：FV → 推しカード → 今週のレッスン表 → クラス → インストラクター → 料金 → アクセス → お知らせ → 体験予約
+ * 並び：FV → 推しカード → 今週のレッスン表 → クラスとインストラクター → 料金 → アクセス → お知らせ → 体験予約
  */
 
 get_header();
@@ -84,8 +84,8 @@ $sly_first    = home_url( '/first/' );
 	</section>
 
 	<section class="front-section">
-		<p class="page-header__en">Class</p>
-		<h2>クラス</h2>
+		<p class="page-header__en">Class &amp; Instructor</p>
+		<h2>クラスとインストラクター</h2>
 		<ul class="front-classes">
 			<?php
 			$sly_classes = get_posts(
@@ -105,12 +105,6 @@ $sly_first    = home_url( '/first/' );
 				</li>
 			<?php endforeach; ?>
 		</ul>
-		<p><a href="<?php echo esc_url( get_post_type_archive_link( 'yoga_class' ) ); ?>">クラス紹介を見る →</a></p>
-	</section>
-
-	<section class="front-section">
-		<p class="page-header__en">Instructor</p>
-		<h2>インストラクター</h2>
 		<ul class="front-instructors">
 			<?php foreach ( get_posts( array( 'post_type' => 'instructor', 'numberposts' => -1, 'orderby' => 'date', 'order' => 'ASC' ) ) as $sly_person ) : ?>
 				<li>
@@ -120,7 +114,10 @@ $sly_first    = home_url( '/first/' );
 				</li>
 			<?php endforeach; ?>
 		</ul>
-		<p><a href="<?php echo esc_url( get_post_type_archive_link( 'instructor' ) ); ?>">インストラクター紹介を見る →</a></p>
+		<p class="front-links">
+			<a href="<?php echo esc_url( get_post_type_archive_link( 'yoga_class' ) ); ?>">クラス紹介を見る →</a>
+			<a href="<?php echo esc_url( get_post_type_archive_link( 'instructor' ) ); ?>">インストラクター紹介を見る →</a>
+		</p>
 	</section>
 
 	<section class="front-section front-price">

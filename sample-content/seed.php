@@ -301,11 +301,9 @@ function sly_seed_sample_content(): array {
 	$menu_items = array(
 		array( 'post_type_archive', 'lesson', 0 ),
 		array( 'post_type_archive', 'yoga_class', 0 ),
-		array( 'post_type_archive', 'instructor', 0 ),
 		array( 'post_type', 'page', $page_ids['price'] ),
 		array( 'post_type', 'page', $page_ids['first'] ),
 		array( 'post_type', 'page', $page_ids['access'] ),
-		array( 'post_type', 'page', $page_ids['news'] ),
 	);
 	$titles = array( 'lesson' => 'スケジュール', 'yoga_class' => 'クラス', 'instructor' => 'インストラクター' );
 	foreach ( $menu_items as $i => list( $type, $object, $object_id ) ) {
