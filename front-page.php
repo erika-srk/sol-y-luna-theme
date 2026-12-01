@@ -99,9 +99,11 @@ $sly_first    = home_url( '/first/' );
 			foreach ( $sly_classes as $sly_class ) :
 				?>
 				<li class="front-classes__item">
-					<?php echo get_the_post_thumbnail( $sly_class, 'medium_large', array( 'class' => 'front-classes__photo', 'sizes' => '(min-width: 1120px) 210px, (min-width: 768px) 30vw, 45vw' ) ); ?>
-					<a class="front-classes__name button button--ghost" href="<?php echo esc_url( get_permalink( $sly_class ) ); ?>"><?php echo esc_html( get_the_title( $sly_class ) ); ?></a>
-					<?php get_template_part( 'template-parts/difficulty', null, array( 'level' => (int) sly_field( 'difficulty', $sly_class->ID ) ) ); ?>
+					<a class="front-classes__card" href="<?php echo esc_url( get_permalink( $sly_class ) ); ?>">
+						<?php echo get_the_post_thumbnail( $sly_class, 'medium_large', array( 'class' => 'front-classes__photo', 'sizes' => '(min-width: 1120px) 210px, (min-width: 768px) 30vw, 45vw' ) ); ?>
+						<span class="front-classes__name"><?php echo esc_html( get_the_title( $sly_class ) ); ?><span class="front-classes__arrow" aria-hidden="true">→</span></span>
+						<?php get_template_part( 'template-parts/difficulty', null, array( 'level' => (int) sly_field( 'difficulty', $sly_class->ID ) ) ); ?>
+					</a>
 				</li>
 			<?php endforeach; ?>
 		</ul>
