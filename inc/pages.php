@@ -73,3 +73,11 @@ function sly_price_admission(): string {
 	$page_id = sly_price_page_id();
 	return $page_id ? sly_yen( sly_field( 'price_admission', $page_id ) ) : '';
 }
+
+/**
+ * Google マップに出す場所（住所や地名）。スタジオは架空なので、目安の場所を返す。
+ * 本番の住所に変えるときは、add_filter( 'sly_map_query', ... ) で差し替える。
+ */
+function sly_map_query(): string {
+	return (string) apply_filters( 'sly_map_query', '東京都世田谷区' );
+}

@@ -67,6 +67,9 @@ for (const width of [1440, 390]) {
     check(text.includes('8台'), `${where}: 駐車場の台数がない`);
     const alt = await page.locator('.parking-map').getAttribute('aria-label');
     check(!!alt && alt.includes('8'), `${where}: 駐車場の図に説明（aria-label）がない`);
+    const mapSrc = await page.locator('iframe.map__frame').getAttribute('src');
+    check(!!mapSrc && mapSrc.startsWith('https://www.google.com/maps') && mapSrc.includes('output=embed'), `${where}: Google マップの埋め込みがない`);
+    check(!!(await page.locator('iframe.map__frame').getAttribute('title')), `${where}: 地図に title がない`);
   });
 
   for (const path of ['/first/', '/faq/', '/trial/']) {

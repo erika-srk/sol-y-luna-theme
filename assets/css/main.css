@@ -904,6 +904,9 @@ html[data-time="luna"] .front-cta {
 .price-notes { font-size: 14px; color: var(--sly-text-muted); padding-left: 1.2em; margin: 0 0 32px; }
 
 .parking { margin: 0 0 40px; }
+.map { margin: 0 0 32px; }
+.map__frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--sly-radius); }
+.map figcaption { margin-top: 8px; font-size: 13px; color: var(--sly-text-muted); }
 .parking-map { width: 100%; max-width: 560px; height: auto; display: block; }
 .parking-map__studio { fill: var(--sly-surface); }
 .parking-map__door { fill: var(--sly-text); }

@@ -15,6 +15,7 @@ while ( have_posts() ) :
 			<h1 class="page-title"><?php the_title(); ?></h1>
 		</header>
 
+		<?php get_template_part( 'template-parts/google-map' ); ?>
 		<?php get_template_part( 'template-parts/parking-map' ); ?>
 
 		<div class="prose"><?php the_content(); ?></div>
