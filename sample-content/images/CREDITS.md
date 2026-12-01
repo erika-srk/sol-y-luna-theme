@@ -8,5 +8,6 @@
 | feature-pose.jpg | https://unsplash.com/photos/1XJtSh8ADo4 | Vitaly Gariev |
 | first-room.jpg | https://unsplash.com/photos/tOeo4_ra6oc | Clearcut Derby（3D レンダー） |
 | instructor-hina.jpg / instructor-mio.jpg | AI で作成（架空の人物） | — |
+| class-*.jpg | AI で作成（架空の人物） | — |
 
 Unsplash の写真は Unsplash License（https://unsplash.com/license）で使っています。

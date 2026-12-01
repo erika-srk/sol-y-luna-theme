@@ -56,7 +56,9 @@ foreach ( array( 'Hina', 'Mio' ) as $sly_name ) {
 	sly_assert_same( true, '' !== (string) get_post_meta( (int) get_post_thumbnail_id( $sly_person ), '_wp_attachment_image_alt', true ), "{$sly_name} の画像に代替テキストがある" );
 }
 $sly_images = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_sly_sample_file' ) );
-sly_assert_same( 7, count( $sly_images ), 'サンプルの画像は7枚（2回入れても増えない）' );
+$sly_files = glob( get_template_directory() . '/sample-content/images/*.jpg' );
+sly_assert_same( count( $sly_files ), count( $sly_images ), 'サンプルの画像は、フォルダの画像と同じ枚数（2回入れても増えない）' );
+sly_assert_same( true, has_post_thumbnail( sly_seed_find( 'yoga_class', 'はじめてのヨガ' ) ), 'はじめてのヨガに写真がある' );
 
 // トップの写真と、はじめての方への写真
 $sly_home = (int) get_option( 'page_on_front' );

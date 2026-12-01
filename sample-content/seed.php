@@ -130,6 +130,13 @@ function sly_seed_sample_content(): array {
 		'ハタフロー'     => array( '2', '呼吸に合わせて、ポーズからポーズへ流れるように動きます。少し汗ばむくらいの運動量です。', '体がぽかぽかする' ),
 		'アドバンス'     => array( '3', 'アシュタンガのフローを取り入れ、ショルダースタンドやヘッドスタンドなどの逆転のポーズに取り組みます。ベーシックハタに慣れた方向け。', '芯が強くなる' ),
 	);
+	$class_photos = array(
+		'はじめてのヨガ' => array( 'class-hajimete.jpg', 'マットに座り、笑顔で肩をほぐす女性' ),
+		'リラックスハタ' => array( 'class-relax.jpg', 'ブランケットを使って、仰向けで休む女性' ),
+		'ベーシックハタ' => array( 'class-basic.jpg', '戦士のポーズをとる女性' ),
+		'ハタフロー'     => array( 'class-flow.jpg', 'ダウンドッグのポーズをとる女性' ),
+		'アドバンス'     => array( 'class-advance.jpg', 'ショルダースタンドをする女性' ),
+	);
 	$class_ids = array();
 	foreach ( $classes as $title => list( $difficulty, $summary, $feeling ) ) {
 		$id = sly_seed_find( 'yoga_class', $title );
@@ -139,6 +146,11 @@ function sly_seed_sample_content(): array {
 		sly_seed_set( $id, 'difficulty', $difficulty );
 		sly_seed_set( $id, 'summary', $summary );
 		sly_seed_set( $id, 'feeling', $feeling );
+		// クラスの写真（AI で作成）。ファイルがあるクラスだけ入れる
+		$photo = $class_photos[ $title ] ?? '';
+		if ( $photo && file_exists( get_template_directory() . '/sample-content/images/' . $photo[0] ) ) {
+			sly_seed_thumbnail( $id, $photo[0], $photo[1] );
+		}
 		$class_ids[ $title ] = $id;
 	}
 
