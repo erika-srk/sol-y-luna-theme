@@ -238,8 +238,8 @@ function sly_seed_sample_content(): array {
 	update_option( 'page_on_front', $page_ids['home'] );
 	update_option( 'page_for_posts', $page_ids['news'] );
 
-	sly_seed_set( $page_ids['home'], 'fv_copy_sol', "朝の光の中で\nからだをほどく。" ); // 改行した所で、表示も改行する
-	sly_seed_set( $page_ids['home'], 'fv_copy_luna', "一日の終わりに\n深く息をする。" );
+	sly_seed_set( $page_ids['home'], 'fv_copy_sol', "朝の光の中で\nからだをほどく" ); // 改行した所で、表示も改行する
+	sly_seed_set( $page_ids['home'], 'fv_copy_luna', "一日の終わりに\n深く息をする" );
 
 	// トップの写真（Unsplash の写真。作者は作品ページに記載）
 	foreach ( array(
