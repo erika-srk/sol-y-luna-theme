@@ -14,7 +14,7 @@
 
   --sly-radius: 12px;
   /* 写真の色味をおさえる（白いベールをかけたような、やわらかい色に） */
-  --sly-photo-filter: saturate(0.75) contrast(0.92) brightness(1.05);
+  --sly-photo-filter: saturate(0.6) contrast(0.85) brightness(1.1);
   --sly-radius-pill: 999px;
   --sly-gutter: 16px;
   --sly-max: 1120px;
