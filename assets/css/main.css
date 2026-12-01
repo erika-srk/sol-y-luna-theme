@@ -694,7 +694,7 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 999px 999px 6px 6px; /* 上だけアーチ */
   margin-bottom: 10px;
