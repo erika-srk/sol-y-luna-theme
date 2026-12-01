@@ -164,3 +164,14 @@ function sly_order_class_archive( WP_Query $query ): void {
 	$query->set( 'posts_per_page', -1 );
 }
 add_action( 'pre_get_posts', 'sly_order_class_archive' );
+
+/**
+ * インストラクターの一覧は、登録した順（午前の Hina → 夕方の Mio）。トップページと同じ並び。
+ */
+function sly_order_instructor_archive( WP_Query $query ): void {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'instructor' ) ) {
+		return;
+	}
+	$query->set( 'orderby', array( 'date' => 'ASC', 'ID' => 'ASC' ) );
+}
+add_action( 'pre_get_posts', 'sly_order_instructor_archive' );

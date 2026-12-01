@@ -55,6 +55,46 @@ function sly_seed_insert( array $args ): int {
 }
 
 /**
+ * テーマの sample-content/images/ にある画像を、メディアに入れてアイキャッチにする。
+ * 同じファイルを前に入れていれば、それを使い回す（何度実行しても画像は増えない）。
+ */
+function sly_seed_thumbnail( int $post_id, string $file, string $alt ): void {
+	$found = get_posts(
+		array(
+			'post_type'   => 'attachment',
+			'post_status' => 'inherit',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+			'meta_key'    => '_sly_sample_file',
+			'meta_value'  => $file,
+		)
+	);
+	$attachment_id = $found ? (int) $found[0] : 0;
+
+	if ( ! $attachment_id ) {
+		$source = get_template_directory() . '/sample-content/images/' . $file;
+		$upload = wp_upload_bits( $file, null, (string) file_get_contents( $source ) );
+		if ( ! empty( $upload['error'] ) ) {
+			throw new RuntimeException( $upload['error'] );
+		}
+		$attachment_id = wp_insert_attachment(
+			array(
+				'post_mime_type' => wp_check_filetype( $upload['file'] )['type'],
+				'post_title'     => pathinfo( $file, PATHINFO_FILENAME ),
+				'post_status'    => 'inherit',
+			),
+			$upload['file']
+		);
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $upload['file'] ) );
+		update_post_meta( $attachment_id, '_sly_sample_file', $file );
+	}
+
+	update_post_meta( $attachment_id, '_wp_attachment_image_alt', $alt );
+	set_post_thumbnail( $post_id, $attachment_id );
+}
+
+/**
  * サンプルの内容を全部入れ直す。
  *
  * @return array 作った数。
@@ -108,6 +148,7 @@ function sly_seed_sample_content(): array {
 		}
 		sly_seed_set( $id, 'slot', $slot );
 		sly_seed_set( $id, 'bio', $bio );
+		sly_seed_thumbnail( $id, 'instructor-' . strtolower( $name ) . '.jpg', "インストラクターの{$name}" ); // AI で作った画像（架空の人物）
 		$instructor_ids[ $name ] = $id;
 	}
 

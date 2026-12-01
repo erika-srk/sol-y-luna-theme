@@ -73,6 +73,7 @@ $sly_first    = home_url( '/first/' );
 		<ul class="front-instructors">
 			<?php foreach ( get_posts( array( 'post_type' => 'instructor', 'numberposts' => -1, 'orderby' => 'date', 'order' => 'ASC' ) ) as $sly_person ) : ?>
 				<li>
+					<?php echo get_the_post_thumbnail( $sly_person, 'thumbnail', array( 'class' => 'front-instructors__photo' ) ); ?>
 					<span class="instructor-card__name"><?php echo esc_html( get_the_title( $sly_person ) ); ?></span>
 					<span class="instructor-card__slot"><?php echo 'luna' === sly_field( 'slot', $sly_person->ID ) ? 'Luna（夕方）' : 'Sol（午前）'; ?></span>
 				</li>

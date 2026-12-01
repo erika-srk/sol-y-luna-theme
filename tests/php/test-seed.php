@@ -49,6 +49,15 @@ foreach ( get_posts( array( 'post_type' => 'lesson', 'numberposts' => -1 ) ) as 
 ksort( $sly_statuses );
 sly_assert_same( array( 'canceled', 'few', 'full', 'open' ), array_keys( $sly_statuses ), '空きあり・残りわずか・満席・休講が全部そろう' );
 
+// インストラクターの画像（2回入れても、画像は増えない）
+foreach ( array( 'Hina', 'Mio' ) as $sly_name ) {
+	$sly_person = sly_seed_find( 'instructor', $sly_name );
+	sly_assert_same( true, has_post_thumbnail( $sly_person ), "{$sly_name} にアイキャッチ画像がある" );
+	sly_assert_same( true, '' !== (string) get_post_meta( (int) get_post_thumbnail_id( $sly_person ), '_wp_attachment_image_alt', true ), "{$sly_name} の画像に代替テキストがある" );
+}
+$sly_images = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_sly_sample_file' ) );
+sly_assert_same( 2, count( $sly_images ), 'サンプルの画像は2枚（2回入れても増えない）' );
+
 wp_delete_post( $sly_own, true );
 
 // --- ヘッダーのメニュー ---

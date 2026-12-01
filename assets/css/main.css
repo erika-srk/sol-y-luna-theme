@@ -486,6 +486,7 @@ html[data-time="luna"] .lesson-card[data-slot="luna"] { box-shadow: inset 3px 0 
 }
 .instructor-card__slot { font-size: 13px; color: var(--sly-text-muted); }
 .instructor-card__bio { font-size: 14px; line-height: 1.9; }
+.instructor-card__photo img { object-position: 50% 15%; } /* 縦長の写真でも顔が切れないように上寄せ */
 
 .class-detail__photo { margin-bottom: 24px; }
 .class-detail__photo img { border-radius: var(--sly-radius); }
@@ -614,7 +615,20 @@ html[data-time="luna"] .fv__time--sol { display: none; }
   flex-wrap: wrap;
   gap: 16px 48px;
 }
-.front-instructors li { display: grid; }
+.front-instructors li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  align-items: center;
+}
+.front-instructors__photo {
+  grid-row: span 2;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%; /* 顔が入るように上寄せ */
+}
 
 .front-cta {
   margin-top: 96px;
