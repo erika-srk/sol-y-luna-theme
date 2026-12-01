@@ -11,14 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * アイコンの SVG を返す。飾りなので読み上げからは外す（aria-hidden）。
  *
- * @param string $name car / mat / calendar / leaf
+ * @param string $name car / hands / calendar / leaf
  */
 function sly_icon( string $name ): string {
 	$paths = array(
 		// 車（駐車場）
 		'car'      => '<path d="M3 16v-3.5L5.5 8h13l2.5 4.5V16z"/><path d="M5 12.5h14"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
-		// 丸めたマット（手ぶら）
-		'mat'      => '<circle cx="7" cy="9" r="4"/><circle cx="7" cy="9" r="1.5"/><path d="M7 5h12v8H7"/><path d="M3 19h18"/>',
+		// 両手を上げた「万歳」（手ぶら）
+		'hands'    => '<path transform="rotate(-12 7 21)" d="M4.5 21v-3.5L3 13.5v-4a1 1 0 0 1 2 0V12M5 12V7a1 1 0 0 1 2 0v5M7 12V6.5a1 1 0 0 1 2 0V12M9 12V7.5a1 1 0 0 1 2 0V15l-1.5 2.5V21"/><path transform="rotate(12 17 21)" d="M19.5 21v-3.5l1.5-4v-4a1 1 0 0 0-2 0V12M19 12V7a1 1 0 0 0-2 0v5M17 12V6.5a1 1 0 0 0-2 0V12M15 12V7.5a1 1 0 0 0-2 0V15l1.5 2.5V21"/>',
 		// カレンダーと矢印（振替）
 		'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5h6m-2-2 2 2-2 2"/>',
 		// 若葉（はじめて）
