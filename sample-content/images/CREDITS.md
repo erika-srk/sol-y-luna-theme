@@ -11,3 +11,10 @@
 | class-*.jpg | AI で作成（架空の人物） | — |
 
 Unsplash の写真は Unsplash License（https://unsplash.com/license）で使っています。
+
+## テーマの画像（assets/img/）
+
+| ファイル | 出典 | 作者 |
+|---|---|---|
+| cta-sol.jpg | https://unsplash.com/photos/close-up-of-vibrant-green-leaves-in-soft-light-VfkcC_7wANY | Elly M |
+| cta-luna.jpg | https://unsplash.com/photos/a-starry-night-sky-over-a-calm-body-of-water-BzCItryLiBA | Stefan Szankowski |

@@ -738,6 +738,13 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   background: var(--sly-surface);
   text-align: center;
 }
+/* 写真の上に、Sol は白、Luna は深い紫のスクリーンをかけて文字を読みやすくする */
+html[data-time="sol"] .front-cta {
+  background: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url("../img/cta-sol.jpg") center / cover;
+}
+html[data-time="luna"] .front-cta {
+  background: linear-gradient(rgba(74, 53, 73, 0.6), rgba(74, 53, 73, 0.7)), url("../img/cta-luna.jpg") 50% 0 / cover;
+}
 
 @media (max-width: 899px) {
   .front-classes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
