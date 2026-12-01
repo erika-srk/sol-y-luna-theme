@@ -636,26 +636,26 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 .front-section:first-of-type { border-top: 0; margin-top: 24px; }
 .front-schedule .schedule { margin-bottom: 8px; }
 
-.class-chips {
+/* トップの「クラス」：写真付きの小さなカード（リンクは名前だけ） */
+.front-classes {
   list-style: none;
   margin: 0 0 24px;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
 }
-.class-chips a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 10px 18px;
-  border: 1px solid var(--sly-line);
-  border-radius: var(--sly-radius-pill);
-  text-decoration: none;
-  font-size: 14px;
+.front-classes__item { display: grid; align-content: start; gap: 6px; }
+.front-classes__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 6px;
 }
-.class-chips a:hover { background: var(--sly-card); }
-.class-chips__name { font-weight: 500; }
+.front-classes__name { font-weight: 500; text-underline-offset: 4px; }
 
 .front-instructors {
   list-style: none;
@@ -690,11 +690,13 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 
 @media (max-width: 899px) {
   .fv__inner { grid-template-columns: 1fr; }
+  .front-classes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fv__photo img { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 767px) {
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .front-photos { gap: 10px; margin-top: 10px; }
+  .front-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .features__item { padding: 16px; }
   .front-section { padding-top: 48px; margin-top: 48px; }
 }

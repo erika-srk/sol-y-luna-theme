@@ -86,7 +86,7 @@ $sly_first    = home_url( '/first/' );
 	<section class="front-section">
 		<p class="page-header__en">Class</p>
 		<h2>クラス</h2>
-		<ul class="class-chips">
+		<ul class="front-classes">
 			<?php
 			$sly_classes = get_posts(
 				array(
@@ -98,11 +98,10 @@ $sly_first    = home_url( '/first/' );
 			);
 			foreach ( $sly_classes as $sly_class ) :
 				?>
-				<li>
-					<a href="<?php echo esc_url( get_permalink( $sly_class ) ); ?>">
-						<span class="class-chips__name"><?php echo esc_html( get_the_title( $sly_class ) ); ?></span>
-						<?php get_template_part( 'template-parts/difficulty', null, array( 'level' => (int) sly_field( 'difficulty', $sly_class->ID ) ) ); ?>
-					</a>
+				<li class="front-classes__item">
+					<?php echo get_the_post_thumbnail( $sly_class, 'medium_large', array( 'class' => 'front-classes__photo', 'sizes' => '(min-width: 1120px) 210px, (min-width: 768px) 30vw, 45vw' ) ); ?>
+					<a class="front-classes__name" href="<?php echo esc_url( get_permalink( $sly_class ) ); ?>"><?php echo esc_html( get_the_title( $sly_class ) ); ?></a>
+					<?php get_template_part( 'template-parts/difficulty', null, array( 'level' => (int) sly_field( 'difficulty', $sly_class->ID ) ) ); ?>
 				</li>
 			<?php endforeach; ?>
 		</ul>
