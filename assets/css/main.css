@@ -603,6 +603,7 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 .features__item,
 .features__link {
   display: grid;
+  align-content: start; /* 文が短いカードでも、上から詰めて並べる */
   gap: 6px;
   font-size: 13px;
   color: var(--sly-text-muted);
@@ -611,6 +612,17 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   background: var(--sly-card);
   border-radius: var(--sly-radius);
   padding: 20px;
+}
+/* カードのアイコン：セージの丸に細い線（Sol / Luna どちらでも同じ色で読める） */
+.features__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sly-sage);
+  color: var(--sly-sage-ink);
+  margin-bottom: 6px;
 }
 .features__link { text-decoration: none; }
 .features__link:hover .features__big { text-decoration: underline; }

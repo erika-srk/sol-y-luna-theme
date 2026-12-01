@@ -58,10 +58,10 @@ $sly_first    = home_url( '/first/' );
 
 <div class="container">
 	<ul class="features">
-		<li class="features__item"><span class="features__big">駐車場 8台</span><span>定員と同じ台数。全員が車で来られます</span></li>
-		<li class="features__item"><span class="features__big">手ぶらでOK</span><span>マットとタオルは無料で貸し出し</span></li>
-		<li class="features__item"><span class="features__big">振替OK</span><span>休んだ回は同じ月のほかの枠へ</span></li>
-		<li class="features__item"><a class="features__link" href="<?php echo esc_url( $sly_first ); ?>"><span class="features__big">はじめての方へ</span><span>体が硬くても大丈夫。持ち物と当日の流れ</span></a></li>
+		<li class="features__item"><span class="features__icon"><?php echo sly_icon( 'car' ); // phpcs:ignore WordPress.Security.EscapeOutput -- 固定の SVG ?></span><span class="features__big">駐車場 8台</span><span>定員と同じ台数。全員が車で来られます</span></li>
+		<li class="features__item"><span class="features__icon"><?php echo sly_icon( 'mat' ); // phpcs:ignore WordPress.Security.EscapeOutput -- 固定の SVG ?></span><span class="features__big">手ぶらでOK</span><span>マットとタオルは無料で貸し出し</span></li>
+		<li class="features__item"><span class="features__icon"><?php echo sly_icon( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput -- 固定の SVG ?></span><span class="features__big">振替OK</span><span>休んだ回は同じ月のほかの枠へ</span></li>
+		<li class="features__item"><a class="features__link" href="<?php echo esc_url( $sly_first ); ?>"><span class="features__icon"><?php echo sly_icon( 'leaf' ); // phpcs:ignore WordPress.Security.EscapeOutput -- 固定の SVG ?></span><span class="features__big">はじめての方へ</span><span>体が硬くても大丈夫。持ち物と当日の流れ</span></a></li>
 	</ul>
 
 	<?php

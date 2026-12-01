@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // 読み込む順番に意味がある（入力欄 → それを使う処理）。まだないファイルは飛ばす。
 $sly_includes = array(
 	'setup',
+	'icons',
 	'post-types',
 	'fields',
 	'schedule',
