@@ -678,7 +678,7 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
     radial-gradient(55% 22% at 88% 72%, var(--sly-glow-b), transparent 70%) 0 0 / 100% 1400px repeat-y,
     var(--sly-bg);
 }
-/* Luna のトップの背景：星のつぶ（700px ごとにくり返す）と、ほのかな紫の光 */
+/* Luna のトップの背景：星のつぶ（700px ごと）と、ほのかな紫の光（1400px ごと） */
 html[data-time="luna"] .home {
   background:
     radial-gradient(1.5px 1.5px at 43% 21%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
@@ -727,7 +727,7 @@ html[data-time="luna"] .home {
     radial-gradient(1px 1px at 38% 2%, rgba(255, 255, 255, 0.7), transparent) 0 0 / 100% 700px repeat-y,
     radial-gradient(1.5px 1.5px at 70% 49%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
     radial-gradient(2px 2px at 42% 18%, rgba(255, 255, 255, 0.9), transparent) 0 0 / 100% 700px repeat-y,
-    radial-gradient(60% 24% at 80% 20%, rgba(96, 68, 97, 0.8), transparent 70%) 0 0 / 100% 700px repeat-y,
+    radial-gradient(60% 24% at 80% 20%, rgba(96, 68, 97, 0.8), transparent 70%) 0 0 / 100% 1400px repeat-y,
     #43304a;
 }
 .front-classes__item { display: flex; }
