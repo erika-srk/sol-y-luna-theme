@@ -37,7 +37,7 @@ function sly_asset_version( string $relative_path ): string {
 function sly_enqueue_assets(): void {
 	wp_enqueue_style(
 		'sly-fonts',
-		'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@500&family=Italiana&display=swap',
+		sly_google_fonts_url(), // 本文・欧文 ＋ カスタマイズで選んだ一言の書体だけ
 		array(),
 		null
 	);
@@ -48,6 +48,7 @@ function sly_enqueue_assets(): void {
 		array( 'sly-fonts' ),
 		sly_asset_version( '/assets/css/main.css' )
 	);
+	wp_add_inline_style( 'sly-main', sly_fv_font_css() );
 
 	wp_enqueue_script(
 		'sly-nav',

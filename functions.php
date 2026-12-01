@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $sly_includes = array(
 	'setup',
 	'icons',
+	'customizer',
 	'post-types',
 	'fields',
 	'schedule',
