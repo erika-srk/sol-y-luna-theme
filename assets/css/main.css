@@ -594,7 +594,7 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 
 .features {
   list-style: none;
-  margin: 0;
+  margin: 48px 0 0; /* FV との間を、ほかの区切りより広めに */
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
