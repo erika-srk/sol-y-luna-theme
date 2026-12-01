@@ -13,6 +13,9 @@ get_header();
 		?>
 		<article <?php post_class( 'page-body' ); ?>>
 			<h1 class="page-title"><?php the_title(); ?></h1>
+			<?php if ( has_post_thumbnail() ) : ?>
+				<?php the_post_thumbnail( 'large', array( 'class' => 'page-photo', 'sizes' => '(min-width: 760px) 720px, 100vw' ) ); ?>
+			<?php endif; ?>
 			<div class="prose">
 				<?php the_content(); ?>
 			</div>

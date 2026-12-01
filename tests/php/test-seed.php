@@ -56,7 +56,16 @@ foreach ( array( 'Hina', 'Mio' ) as $sly_name ) {
 	sly_assert_same( true, '' !== (string) get_post_meta( (int) get_post_thumbnail_id( $sly_person ), '_wp_attachment_image_alt', true ), "{$sly_name} の画像に代替テキストがある" );
 }
 $sly_images = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_sly_sample_file' ) );
-sly_assert_same( 2, count( $sly_images ), 'サンプルの画像は2枚（2回入れても増えない）' );
+sly_assert_same( 7, count( $sly_images ), 'サンプルの画像は7枚（2回入れても増えない）' );
+
+// トップの写真と、はじめての方への写真
+$sly_home = (int) get_option( 'page_on_front' );
+foreach ( array( 'fv_image_sol', 'fv_image_luna', 'photo_1', 'photo_2' ) as $sly_name ) {
+	$sly_image = (int) get_post_meta( $sly_home, $sly_name, true );
+	sly_assert_same( 'attachment', get_post_type( $sly_image ), "トップの {$sly_name} に画像が入っている" );
+	sly_assert_same( true, '' !== (string) get_post_meta( $sly_image, '_wp_attachment_image_alt', true ), "トップの {$sly_name} に代替テキストがある" );
+}
+sly_assert_same( true, has_post_thumbnail( get_page_by_path( 'first' ) ), 'はじめての方へに写真がある' );
 
 wp_delete_post( $sly_own, true );
 

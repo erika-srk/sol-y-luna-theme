@@ -45,6 +45,8 @@ for (const width of [1440, 390]) {
   await visit('/', width, async (page, where) => {
     check(await page.locator('.fv-copy--sol').count() === 1, `${where}: Sol の一言がない`);
     check(await page.locator('.fv-copy--luna').count() === 1, `${where}: Luna の一言がない`);
+    check(await page.locator('.fv__photo img:visible').count() === 1, `${where}: FV の写真が1枚だけ見えていない`);
+    check(await page.locator('.front-photos img').count() === 2, `${where}: カードの下の写真が2枚ではない`);
     const features = await page.locator('.features').innerText();
     for (const w of ['駐車場', '8台', '手ぶらでOK', '振替OK', 'はじめての方へ']) check(features.includes(w), `${where}: 推しカードに「${w}」がない`);
     check(await page.locator('.front-schedule .lesson-card').count() === 23, `${where}: トップのレッスン表が23枠ではない`);

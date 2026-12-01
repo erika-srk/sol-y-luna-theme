@@ -486,7 +486,8 @@ html[data-time="luna"] .lesson-card[data-slot="luna"] { box-shadow: inset 3px 0 
 }
 .instructor-card__slot { font-size: 13px; color: var(--sly-text-muted); }
 .instructor-card__bio { font-size: 14px; line-height: 1.9; }
-.instructor-card__photo img { object-position: 50% 15%; } /* 縦長の写真でも顔が切れないように上寄せ */
+/* 縦長の写真は 4:5 で見せ、下の余りだけ切る → 人物が真ん中に来る */
+.instructor-card__photo img { aspect-ratio: 4 / 5; object-position: 50% 100%; }
 
 .class-detail__photo { margin-bottom: 24px; }
 .class-detail__photo img { border-radius: var(--sly-radius); }
@@ -527,7 +528,9 @@ html[data-time="luna"] .lesson-card[data-slot="luna"] { box-shadow: inset 3px 0 
 html[data-time="sol"] .fv-copy--luna,
 html[data-time="sol"] .fv__time--luna,
 html[data-time="luna"] .fv-copy--sol,
-html[data-time="luna"] .fv__time--sol { display: none; }
+html[data-time="luna"] .fv__time--sol,
+html[data-time="sol"] .fv-photo--luna,
+html[data-time="luna"] .fv-photo--sol { display: none; }
 
 .fv {
   background: var(--sly-surface);
@@ -537,6 +540,41 @@ html[data-time="luna"] .fv__time--sol { display: none; }
   max-width: var(--sly-max);
   margin-inline: auto;
   padding: clamp(64px, 10vw, 120px) var(--sly-gutter) clamp(56px, 8vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+.fv__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--sly-radius);
+}
+/* 2枚の写真（カードの下） */
+.front-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.front-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--sly-radius);
+}
+/* 固定ページの写真（はじめての方へ など） */
+.page-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--sly-radius);
+  margin: 0 0 40px;
 }
 .fv__time {
   font-family: var(--sly-font-latin);
@@ -638,8 +676,13 @@ html[data-time="luna"] .fv__time--sol { display: none; }
   text-align: center;
 }
 
+@media (max-width: 899px) {
+  .fv__inner { grid-template-columns: 1fr; }
+  .fv__photo img { aspect-ratio: 3 / 2; }
+}
 @media (max-width: 767px) {
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .front-photos { gap: 10px; margin-top: 10px; }
   .features__item { padding: 16px; }
   .front-section { padding-top: 48px; margin-top: 48px; }
 }

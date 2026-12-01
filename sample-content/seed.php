@@ -55,10 +55,10 @@ function sly_seed_insert( array $args ): int {
 }
 
 /**
- * テーマの sample-content/images/ にある画像を、メディアに入れてアイキャッチにする。
+ * テーマの sample-content/images/ にある画像を、メディアに入れて ID を返す。
  * 同じファイルを前に入れていれば、それを使い回す（何度実行しても画像は増えない）。
  */
-function sly_seed_thumbnail( int $post_id, string $file, string $alt ): void {
+function sly_seed_image( string $file, string $alt ): int {
 	$found = get_posts(
 		array(
 			'post_type'   => 'attachment',
@@ -91,7 +91,14 @@ function sly_seed_thumbnail( int $post_id, string $file, string $alt ): void {
 	}
 
 	update_post_meta( $attachment_id, '_wp_attachment_image_alt', $alt );
-	set_post_thumbnail( $post_id, $attachment_id );
+	return $attachment_id;
+}
+
+/**
+ * 画像をメディアに入れて、投稿のアイキャッチにする。
+ */
+function sly_seed_thumbnail( int $post_id, string $file, string $alt ): void {
+	set_post_thumbnail( $post_id, sly_seed_image( $file, $alt ) );
 }
 
 /**
@@ -121,7 +128,7 @@ function sly_seed_sample_content(): array {
 		'リラックスハタ' => array( '1', 'ゆっくり伸ばして、こわばった体をほどきます。ポーズを長めにとり、力を抜く感覚をつかみます。', '肩と腰が軽い' ),
 		'ベーシックハタ' => array( '2', 'ハタヨガの基本のポーズを一通り行います。立つ・ねじる・反るをバランスよく組み合わせます。', '姿勢がすっと伸びる' ),
 		'ハタフロー'     => array( '2', '呼吸に合わせて、ポーズからポーズへ流れるように動きます。少し汗ばむくらいの運動量です。', '体がぽかぽかする' ),
-		'アドバンス'     => array( '3', 'アシュタンガの要素と、肩立ちや頭立ちなどの逆転のポーズに取り組みます。ベーシックハタに慣れた方向け。', '芯が強くなる' ),
+		'アドバンス'     => array( '3', 'アシュタンガのフローを取り入れ、ショルダースタンドやヘッドスタンドなどの逆転のポーズに取り組みます。ベーシックハタに慣れた方向け。', '芯が強くなる' ),
 	);
 	$class_ids = array();
 	foreach ( $classes as $title => list( $difficulty, $summary, $feeling ) ) {
@@ -231,8 +238,19 @@ function sly_seed_sample_content(): array {
 	update_option( 'page_on_front', $page_ids['home'] );
 	update_option( 'page_for_posts', $page_ids['news'] );
 
-	sly_seed_set( $page_ids['home'], 'fv_copy_sol', '朝の光の中で、からだをほどく。' );
-	sly_seed_set( $page_ids['home'], 'fv_copy_luna', '一日の終わりに、深く息をする。' );
+	sly_seed_set( $page_ids['home'], 'fv_copy_sol', "朝の光の中で\nからだをほどく。" ); // 改行した所で、表示も改行する
+	sly_seed_set( $page_ids['home'], 'fv_copy_luna', "一日の終わりに\n深く息をする。" );
+
+	// トップの写真（Unsplash の写真。作者は作品ページに記載）
+	foreach ( array(
+		'fv_image_sol'  => array( 'fv-sol.jpg', '朝の光が入る、大きな窓のスタジオ' ),
+		'fv_image_luna' => array( 'fv-luna.jpg', '夕方の部屋に灯る、やわらかなランプ' ),
+		'photo_1'       => array( 'feature-stretch.jpg', 'マットの上で、脚を伸ばしてストレッチする女性' ),
+		'photo_2'       => array( 'feature-pose.jpg', '三角のポーズをとる女性' ),
+	) as $name => list( $file, $alt ) ) {
+		sly_seed_set( $page_ids['home'], $name, sly_seed_image( $file, $alt ) );
+	}
+	sly_seed_thumbnail( $page_ids['first'], 'first-room.jpg', '丸い窓と観葉植物のある、明るい部屋' );
 
 	foreach ( array(
 		'price_trial'     => 2000,

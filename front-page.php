@@ -13,17 +13,46 @@ $sly_first    = home_url( '/first/' );
 
 <section class="fv">
 	<div class="fv__inner">
-		<p class="fv__time fv__time--sol">MORNING · SOL</p>
-		<p class="fv__time fv__time--luna">EVENING · LUNA</p>
-		<h1 class="fv__copy">
-			<span class="fv-copy--sol"><?php echo esc_html( (string) sly_field( 'fv_copy_sol', $sly_front_id ) ); ?></span>
-			<span class="fv-copy--luna"><?php echo esc_html( (string) sly_field( 'fv_copy_luna', $sly_front_id ) ); ?></span>
-		</h1>
-		<p class="fv__lead">女性専用・定員8名の小さなヨガスタジオ。<br>午前の Sol と、夕方の Luna。</p>
-		<p class="fv__actions">
-			<a class="button button--primary" href="<?php echo esc_url( $sly_trial ); ?>">体験レッスンを予約する</a>
-			<a class="button button--ghost" href="<?php echo esc_url( get_post_type_archive_link( 'lesson' ) ); ?>">スケジュールを見る</a>
-		</p>
+		<div class="fv__text">
+			<p class="fv__time fv__time--sol">MORNING · SOL</p>
+			<p class="fv__time fv__time--luna">EVENING · LUNA</p>
+			<h1 class="fv__copy">
+				<span class="fv-copy--sol"><?php echo nl2br( esc_html( (string) sly_field( 'fv_copy_sol', $sly_front_id ) ), false ); ?></span>
+				<span class="fv-copy--luna"><?php echo nl2br( esc_html( (string) sly_field( 'fv_copy_luna', $sly_front_id ) ), false ); ?></span>
+			</h1>
+			<p class="fv__lead">女性専用・定員8名の小さなヨガスタジオ。<br>午前の Sol と、夕方の Luna。</p>
+			<p class="fv__actions">
+				<a class="button button--primary" href="<?php echo esc_url( $sly_trial ); ?>">体験レッスンを予約する</a>
+				<a class="button button--ghost" href="<?php echo esc_url( get_post_type_archive_link( 'lesson' ) ); ?>">スケジュールを見る</a>
+			</p>
+		</div>
+		<?php
+		// 時間帯の写真。見えないほうは loading="lazy" なので読み込まれない
+		$sly_fv_photos = array_filter(
+			array(
+				'sol'  => (int) sly_field( 'fv_image_sol', $sly_front_id ),
+				'luna' => (int) sly_field( 'fv_image_luna', $sly_front_id ),
+			)
+		);
+		if ( $sly_fv_photos ) :
+			?>
+			<div class="fv__photo">
+				<?php
+				foreach ( $sly_fv_photos as $sly_slot => $sly_image_id ) {
+					echo wp_get_attachment_image(
+						$sly_image_id,
+						'large',
+						false,
+						array(
+							'class'   => 'fv-photo--' . $sly_slot,
+							'sizes'   => '(min-width: 900px) 520px, 100vw',
+							'loading' => 'lazy',
+						)
+					);
+				}
+				?>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
 
@@ -34,6 +63,19 @@ $sly_first    = home_url( '/first/' );
 		<li class="features__item"><span class="features__big">振替OK</span><span>休んだ回は同じ月のほかの枠へ</span></li>
 		<li class="features__item"><a class="features__link" href="<?php echo esc_url( $sly_first ); ?>"><span class="features__big">はじめての方へ</span><span>体が硬くても大丈夫。持ち物と当日の流れ</span></a></li>
 	</ul>
+
+	<?php
+	$sly_photos = array_filter( array( (int) sly_field( 'photo_1', $sly_front_id ), (int) sly_field( 'photo_2', $sly_front_id ) ) );
+	if ( $sly_photos ) :
+		?>
+		<div class="front-photos">
+			<?php
+			foreach ( $sly_photos as $sly_image_id ) {
+				echo wp_get_attachment_image( $sly_image_id, 'large', false, array( 'sizes' => '(min-width: 900px) 540px, 100vw' ) );
+			}
+			?>
+		</div>
+	<?php endif; ?>
 
 	<section class="front-section front-schedule">
 		<p class="page-header__en">Schedule</p>
