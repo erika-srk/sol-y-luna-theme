@@ -41,11 +41,11 @@ $sly_first    = home_url( '/first/' );
 				foreach ( $sly_fv_photos as $sly_slot => $sly_image_id ) {
 					echo wp_get_attachment_image(
 						$sly_image_id,
-						'large',
+						'full',
 						false,
 						array(
 							'class'   => 'fv-photo--' . $sly_slot,
-							'sizes'   => '(min-width: 900px) 520px, 100vw',
+							'sizes'   => '100vw',
 							'loading' => 'lazy',
 						)
 					);

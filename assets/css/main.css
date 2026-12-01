@@ -40,6 +40,10 @@ html[data-time="sol"] {
   --sly-full-bg: #604461;
   --sly-full-text: #F7ECE8;
   --sly-now: #604461;
+  /* FV の写真にかける色のベール（濃い・ふつう・うすい） */
+  --sly-fv-veil-strong: rgba(239, 212, 205, 0.95);
+  --sly-fv-veil: rgba(239, 212, 205, 0.82);
+  --sly-fv-veil-weak: rgba(239, 212, 205, 0.15);
 }
 
 /* 夕方（Luna）：深いプラムが7割 */
@@ -60,6 +64,9 @@ html[data-time="luna"] {
   --sly-full-bg: #2F2230;
   --sly-full-text: #F3E6E2;
   --sly-now: #B9CDBF;
+  --sly-fv-veil-strong: rgba(74, 53, 73, 0.96);
+  --sly-fv-veil: rgba(74, 53, 73, 0.85);
+  --sly-fv-veil-weak: rgba(74, 53, 73, 0.3);
 }
 
 /* ---------- 2. 基本 ---------- */
@@ -535,6 +542,8 @@ html[data-time="sol"] .fv-photo--luna,
 html[data-time="luna"] .fv-photo--sol { display: none; }
 
 .fv {
+  position: relative;
+  overflow: hidden;
   background: var(--sly-surface);
   border-bottom: 1px solid var(--sly-line);
 }
@@ -542,17 +551,26 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   max-width: var(--sly-max);
   margin-inline: auto;
   padding: clamp(64px, 10vw, 120px) var(--sly-gutter) clamp(56px, 8vw, 96px);
+  min-height: clamp(520px, 78vh, 760px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
   align-items: center;
+  box-sizing: border-box;
 }
+.fv__text { position: relative; z-index: 1; max-width: 560px; }
+/* 写真は FV の背景いっぱいに敷く */
+.fv__photo { position: absolute; inset: 0; }
 .fv__photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--sly-radius);
+}
+/* 文字の側（左）だけ色のベールをかけて、文字を読みやすくする。右に行くほど写真が見える */
+.fv__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--sly-fv-veil-strong) 0%, var(--sly-fv-veil) 45%, var(--sly-fv-veil-weak) 100%);
 }
 /* 2枚の写真（カードの下） */
 .front-photos {
@@ -691,11 +709,11 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 }
 
 @media (max-width: 899px) {
-  .fv__inner { grid-template-columns: 1fr; }
   .front-classes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fv__photo img { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 767px) {
+  /* スマホは文字が横いっぱいなので、ベールを全体に均一にかける */
+  .fv__photo::after { background: var(--sly-fv-veil); }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .front-photos { gap: 10px; margin-top: 10px; }
   .front-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
