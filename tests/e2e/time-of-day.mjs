@@ -67,7 +67,7 @@ const contrastCheck = () => {
     }
     return getComputedStyle(document.body).backgroundColor;
   };
-  const selectors = ['body', '.fv__copy', '.fv__lead', '.features__item span', '.button--primary', '.lesson-card__class a', '.lesson-card__instructor', '.availability', '.availability__rest', '.reserve-link', '.price-table__note', '.site-footer__note'];
+  const selectors = ['body', '.fv__copy', '.fv__lead', '.features__item span', '.button--primary', '.lesson-card__class a', '.lesson-card__instructor', '.availability', '.availability__rest', '.reserve-link', '.price-plan__note', '.price-plan__for', '.price-trial__label', '.price-plan__badge', '.site-footer__note'];
   const bad = [];
   for (const sel of selectors) {
     for (const el of document.querySelectorAll(sel)) {

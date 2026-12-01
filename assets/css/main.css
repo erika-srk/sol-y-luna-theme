@@ -724,27 +724,91 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
 }
 
 /* ---------- 6d. 料金・アクセス・フォーム ---------- */
-.price-table { margin: 0 0 24px; border-top: 1px solid var(--sly-line); }
-.price-table__row {
+/* 料金：上に体験（横長のカード）、下に月のプラン（カード） */
+.price { margin: 0 0 24px; }
+.price-trial {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--sly-line);
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  border-radius: var(--sly-radius);
+  background: var(--sly-surface);
 }
-.price-table dt { display: grid; }
-.price-table__name { font-weight: 500; }
-.price-table__note { font-size: 13px; color: var(--sly-text-muted); }
-.price-table__price {
-  margin: 0;
-  font-size: 20px;
+.price-trial p { margin: 0; }
+.price-trial__body { display: grid; gap: 2px; }
+.price-trial__label { font-size: 13px; letter-spacing: 0.1em; } /* 面の色の上なので、うすい文字色だとコントラストが足りない */
+.price-trial__name { font-size: 18px; font-weight: 500; }
+.price-trial__price,
+.price-plan__price {
+  font-size: 30px;
   font-weight: 500;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.price-table__price small { font-size: 13px; font-weight: 400; margin-left: 2px; }
-.price-admission { font-size: 14px; }
+.price-trial__price small,
+.price-plan__price small { font-size: 14px; font-weight: 400; margin-left: 2px; }
+.price-trial__admission { font-size: 14px; }
+.price-trial__admission strong { font-size: 16px; }
+.price-trial__nowrap { white-space: nowrap; }
+
+.price-plans {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.price-plan {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 24px 20px 20px;
+  border-radius: var(--sly-radius);
+  background: var(--sly-card);
+  border: 1px solid var(--sly-line);
+}
+.price-plan p { margin: 0; }
+/* 人気のプラン：セージの枠とバッジ */
+.price-plan.is-popular { border: 2px solid var(--sly-sage); }
+.price-plan__badge {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  padding: 2px 12px;
+  border-radius: var(--sly-radius-pill);
+  background: var(--sly-sage);
+  color: var(--sly-sage-ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.price-plan__name { font-size: 18px; font-weight: 500; }
+.price-plan__note { font-size: 13px; color: var(--sly-text-muted); margin-bottom: 8px !important; }
+.price-plan__unit { font-size: 14px; font-variant-numeric: tabular-nums; }
+.price-plan__for {
+  font-size: 13px;
+  color: var(--sly-text-muted);
+  margin-top: 10px !important;
+  padding-top: 10px;
+  border-top: 1px solid var(--sly-line);
+}
+.price-tax { font-size: 13px; color: var(--sly-text-muted); margin: 12px 0 0; }
+@media (max-width: 899px) {
+  .price-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+}
+@media (max-width: 767px) {
+  .price-plans { gap: 20px 10px; }
+  .price-plan { padding: 22px 14px 16px; }
+  .price-plan__price { font-size: 24px; }
+  .price-trial { padding: 24px 20px; }
+  .price-trial .button { width: 100%; justify-content: center; }
+}
 .price-notes { font-size: 14px; color: var(--sly-text-muted); padding-left: 1.2em; margin: 0 0 32px; }
 
 .parking { margin: 0 0 40px; }
