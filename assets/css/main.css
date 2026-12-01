@@ -671,11 +671,11 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
 }
-/* トップの背景：やわらかい光のにじみ（900px ごとにくり返す） */
+/* トップの背景：やわらかい光のにじみ（1400px ごとにくり返す。にじみがタイルの端で切れないよう、端から離して置く） */
 .home {
   background:
-    radial-gradient(60% 45% at 12% 18%, var(--sly-glow-a), transparent 70%) 0 0 / 100% 1100px repeat-y,
-    radial-gradient(55% 40% at 88% 62%, var(--sly-glow-b), transparent 70%) 0 0 / 100% 1100px repeat-y,
+    radial-gradient(60% 22% at 12% 30%, var(--sly-glow-a), transparent 70%) 0 0 / 100% 1400px repeat-y,
+    radial-gradient(55% 22% at 88% 72%, var(--sly-glow-b), transparent 70%) 0 0 / 100% 1400px repeat-y,
     var(--sly-bg);
 }
 .front-classes__item { display: flex; }
