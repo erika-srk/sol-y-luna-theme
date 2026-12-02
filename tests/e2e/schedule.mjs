@@ -23,6 +23,13 @@ for (const width of [1440, 1280, 1024, 390]) {
     // 曜日の見出しが6つ（月〜土）
     check(await page.locator('.schedule__day-name').count() === 6, `${where}: 曜日の見出しが6つではない`);
 
+    // カードが曜日の列からはみ出さない（縦の線にぶつからない）
+    const colOverflow = await page.locator('.schedule__day').evaluateAll((days) => days.filter((day) => {
+      const right = day.getBoundingClientRect().right;
+      return [...day.querySelectorAll('.lesson-card')].some((c) => c.getBoundingClientRect().right > right + 0.5 || c.scrollWidth > c.clientWidth);
+    }).length);
+    check(colOverflow === 0, `${where}: 列からはみ出すカードがある曜日が ${colOverflow} つ`);
+
     // 枠に Sol / Luna の印がある
     check(await page.locator('.lesson-card[data-slot="sol"]').count() > 0, `${where}: Sol の枠がない`);
     check(await page.locator('.lesson-card[data-slot="luna"]').count() > 0, `${where}: Luna の枠がない`);
@@ -70,3 +77,19 @@ for (const width of [1440, 1280, 1024, 390]) {
 }
 
 console.log('PASS schedule');
+
+// トップのスケジュールは列が狭い（コンテナが細い）ので、カードが縦線にぶつからないかを別に見る
+for (const width of [1440, 1280]) {
+  const where = `/ @${width}`;
+  const { page, close } = await openPage('/', { width });
+  try {
+    const hit = await page.locator('.front-schedule .schedule__day').evaluateAll((days) => days.filter((day) => {
+      const right = day.getBoundingClientRect().right;
+      return [...day.querySelectorAll('.lesson-card')].some((c) => c.getBoundingClientRect().right > right - 4 || c.scrollWidth > c.clientWidth);
+    }).length);
+    check(hit === 0, `${where}: 縦線にぶつかるカードがある曜日が ${hit} つ`);
+  } finally {
+    await close();
+  }
+}
+console.log('PASS schedule (top)');
