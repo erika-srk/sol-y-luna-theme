@@ -4,7 +4,7 @@
  */
 ?>
 <figure class="parking">
-	<svg class="parking-map" viewBox="0 0 360 200" role="img" aria-label="駐車場の配置図。スタジオの入口の前に、車8台分の区画が横一列に並んでいます。">
+	<svg class="parking-map" viewBox="10 0 340 200" role="img" aria-label="駐車場の配置図。スタジオの入口の前に、車8台分の区画が横一列に並んでいます。">
 		<rect x="10" y="10" width="340" height="56" rx="8" class="parking-map__studio" />
 		<text x="180" y="44" text-anchor="middle" class="parking-map__label">スタジオ</text>
 		<rect x="160" y="62" width="40" height="8" rx="2" class="parking-map__door" />
@@ -14,5 +14,4 @@
 		<?php endfor; ?>
 		<text x="180" y="192" text-anchor="middle" class="parking-map__note">道路</text>
 	</svg>
-	<figcaption>スタジオの前に8台分。定員と同じ台数なので、全員が車で来ても大丈夫です。</figcaption>
 </figure>
