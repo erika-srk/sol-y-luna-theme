@@ -458,7 +458,8 @@ html[data-time="luna"] .lesson-card[data-slot="luna"] { box-shadow: inset 3px 0 
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 40px 24px;
 }
-.card-grid--2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+/* インストラクター：写真が大きくなりすぎないよう、1枚の幅を 380px までに */
+.card-grid--2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 380px)); gap: 40px 48px; }
 
 /* トップのクラス一覧と同じ：面も枠もなし、写真は上アーチ、下に細い線 */
 .class-card,
@@ -500,7 +501,7 @@ html[data-time="luna"] .lesson-card[data-slot="luna"] { box-shadow: inset 3px 0 
 .instructor-card__slot { font-size: 13px; color: var(--sly-text-muted); }
 .instructor-card__bio { font-size: 14px; line-height: 1.9; }
 /* 縦長の写真は 4:5 で見せ、下の余りだけ切る → 人物が真ん中に来る */
-.instructor-card__photo img { aspect-ratio: 4 / 5; object-position: 50% 100%; }
+.instructor-card__photo img { aspect-ratio: 5 / 6; object-position: 50% 100%; }
 
 .class-detail__photo { margin-bottom: 24px; }
 .class-detail__photo img { border-radius: 50% 50% 6px 6px / 34% 34% 6px 6px; }
