@@ -15,7 +15,7 @@ $news = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 3 ) );
 		?>
 		<li class="news-item">
 			<?php // ③ 日付とタイトル（リンク付き）を表示する ?>
-			<span class="news-item__date"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></span>
+			<span class="news-item__date"><?php echo esc_html( get_the_date( 'm.d' ) ); ?><small><?php echo esc_html( get_the_date( 'Y' ) ); ?></small></span>
 			<a class="news-item__title" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 		</li>
 	<?php endwhile; ?>

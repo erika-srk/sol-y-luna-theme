@@ -19,7 +19,7 @@ get_header();
 				the_post();
 				?>
 				<li class="news-item">
-					<time class="news-item__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time>
+					<time class="news-item__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'm.d' ) ); ?><small><?php echo esc_html( get_the_date( 'Y' ) ); ?></small></time>
 					<a class="news-item__title" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 				</li>
 			<?php endwhile; ?>

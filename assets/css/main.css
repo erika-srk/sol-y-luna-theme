@@ -519,15 +519,34 @@ html[data-time="luna"] .lesson-card[data-slot="luna"] { box-shadow: inset 3px 0 
 .class-times__who { font-size: 13px; color: var(--sly-text-muted); }
 .class-times .availability-wrap { margin: 0 0 0 auto; }
 
-.news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sly-line); }
+/* お知らせ：ひとつのカードに入れ、日付は欧文書体で大きく（年は小さく添える） */
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 28px;
+  background: var(--sly-card);
+  border-radius: var(--sly-radius);
+}
 .news-item {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
-  padding: 18px 0;
+  align-items: baseline;
+  gap: 4px 28px;
+  padding: 20px 0;
   border-bottom: 1px solid var(--sly-line);
 }
-.news-item__date { font-size: 13px; color: var(--sly-text-muted); font-variant-numeric: tabular-nums; }
+.news-item:last-child { border-bottom: 0; }
+.news-item__date {
+  font-family: var(--sly-font-latin);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  min-width: 112px;
+  font-variant-numeric: tabular-nums;
+}
+.news-item__date small { margin-left: 4px; font-size: 12px; letter-spacing: 0.05em; color: var(--sly-text-muted); }
+/* 記事ページの日付は、大きくせず従来のまま */
+.page-body > .news-item__date { display: block; font-family: inherit; font-size: 13px; letter-spacing: 0; min-width: 0; color: var(--sly-text-muted); margin-bottom: 8px; }
 .news-item__title { text-decoration: none; }
 .news-item__title:hover { text-decoration: underline; }
 
