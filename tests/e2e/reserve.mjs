@@ -2,8 +2,11 @@
 import { execFileSync } from 'node:child_process';
 import { openPage, check } from './lib.mjs';
 
-const STUDIO = 'LOCALAPPDATA/studio_app/app-2.4.0/resources';
-const SITE = 'D:/Cloude/portfolio-hp/Wordpress';
+// WordPress Studio の場所とサイトの場所。違う環境では環境変数で指定する
+//   SLY_STUDIO_RESOURCES … Studio の resources フォルダ（bin/node.exe と cli/main.mjs がある所）
+//   SLY_SITE_PATH       … WordPress のフォルダ（既定はこのテーマの 3 つ上）
+const STUDIO = process.env.SLY_STUDIO_RESOURCES || `${process.env.LOCALAPPDATA}/studio_app/app-2.4.0/resources`.replaceAll('\\', '/');
+const SITE = process.env.SLY_SITE_PATH || new URL('../../../../../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, '');
 const wp = (...args) => execFileSync(`${STUDIO}/bin/node.exe`, [`${STUDIO}/cli/main.mjs`, 'wp', '--path', SITE, ...args], { encoding: 'utf8' });
 
 // サンプルの内容を最初の状態に戻してから始める
