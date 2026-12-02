@@ -588,7 +588,7 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: var(--sly-radius);
+  border-radius: 50% 50% 6px 6px / 34% 34% 6px 6px; /* クラスの写真と同じ上アーチ（横長なので浅めの楕円） */
 }
 /* 固定ページの写真（はじめての方へ など） */
 .page-photo {
@@ -635,9 +635,9 @@ html[data-time="luna"] .fv-photo--sol { display: none; }
   color: var(--sly-text-muted);
 }
 .features__item {
-  background: var(--sly-card);
-  border-radius: var(--sly-radius);
-  padding: 20px;
+  /* クラスの一覧と同じ：面も枠もなし、下に細い線だけ */
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--sly-text);
 }
 /* カードのアイコン：セージの丸に細い線（Sol / Luna どちらでも同じ色で読める） */
 .features__icon {
@@ -809,7 +809,7 @@ html[data-time="luna"] .front-cta {
   .front-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .front-classes__name { font-size: 14px; letter-spacing: 0; }
   .front-classes__arrow { display: none; }
-  .features__item { padding: 16px; }
+  .features__item { padding: 0 0 14px; }
   .front-section { padding-top: 48px; margin-top: 48px; }
 }
 
