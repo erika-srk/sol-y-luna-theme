@@ -140,14 +140,18 @@ $sly_first    = home_url( '/first/' );
 		<p class="page-header__en">News</p>
 		<h2>お知らせ</h2>
 		<?php get_template_part( 'template-parts/front-news' ); ?>
+		<p class="front-links">
+			<a class="button button--ghost" href="<?php echo esc_url( get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/news/' ) ); ?>">お知らせの一覧を見る</a>
+		</p>
 	</section>
 
-	<section class="front-cta">
-		<h2>まずは体験レッスンから</h2>
-		<p>体験レッスンは 2,000円。体験した日に入会すると、入会金が無料になります。</p>
-		<p><a class="button button--primary" href="<?php echo esc_url( $sly_trial ); ?>">体験レッスンを予約する</a></p>
-	</section>
 </div>
+
+<section class="front-cta">
+	<h2>まずは体験レッスンから</h2>
+	<p>体験レッスンは 2,000円。体験した日に入会すると、入会金が無料になります。</p>
+	<p><a class="button button--primary" href="<?php echo esc_url( $sly_trial ); ?>">体験レッスンを予約する</a></p>
+</section>
 
 <?php
 get_footer();

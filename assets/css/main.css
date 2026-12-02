@@ -801,15 +801,16 @@ html[data-time="luna"] .home {
 /* クラスの下の、講師の列と2つのリンク */
 .front-instructors { margin-top: 40px; padding-top: 32px; border-top: 1px dashed var(--sly-line); }
 .front-links { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.front-news .front-links { margin-top: 24px; }
 .site-footer__links { display: flex; gap: 24px; margin: 12px 0; }
 
+/* 体験の呼びかけ：コンテナの外に置き、画面いっぱいの帯にする */
 .front-cta {
-  margin-top: 96px;
-  padding: 48px 24px;
-  border-radius: var(--sly-radius);
+  padding: 88px 24px;
   background: var(--sly-surface);
   text-align: center;
 }
+.front-cta > * { max-width: 640px; margin-inline: auto; }
 /* 写真の上に、Sol は白、Luna は深い紫のスクリーンをかけて文字を読みやすくする */
 html[data-time="sol"] .front-cta {
   background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), url("../img/cta-sol.jpg") center / cover;
