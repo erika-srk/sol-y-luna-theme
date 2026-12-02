@@ -115,3 +115,13 @@ function sly_time_of_day_head_script(): void {
 	<?php
 }
 add_action( 'wp_head', 'sly_time_of_day_head_script', 1 );
+
+/**
+ * タブのアイコン。画像ファイルは使わず、頭文字「SL」の小さな SVG を直接書く。
+ * （ないとブラウザがサイトの一番上の /favicon.ico を探しに行って 404 になる）
+ */
+function sly_favicon(): void {
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b3a5e"/><text x="16" y="22" text-anchor="middle" font-size="15" font-family="Georgia,serif" fill="#f6ebe7">SL</text></svg>';
+	echo '<link rel="icon" href="data:image/svg+xml,' . rawurlencode( $svg ) . '">' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- 固定の SVG をエンコード済み
+}
+add_action( 'wp_head', 'sly_favicon', 2 );
